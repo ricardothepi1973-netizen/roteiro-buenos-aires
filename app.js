@@ -11,6 +11,8 @@
   const DANDY = 'Olga Cossettini 711, Puerto Madero, Buenos Aires, Argentina';
   const DIA = 'Juana Manso 530, Puerto Madero, Buenos Aires, Argentina';
   const BRIDGE = 'Puente de la Mujer, Dique 3, Puerto Madero, Buenos Aires, Argentina';
+  const GALILEO = 'Av. Alicia Moreau de Justo 2150, Dique 1, Puerto Madero, Buenos Aires, Argentina';
+  const PLAN_REVISION = 2;
   const DATE_LIST = ['2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07','2027-01-08'];
   const CATEGORIES = {flight:'✈️',transport:'🚕',home:'🏠',food:'🍽️',shop:'🛒',visit:'📍',rest:'☕',other:'📌'};
   const $ = sel => document.querySelector(sel);
@@ -18,19 +20,21 @@
   const id = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2,9);
   const makeItem = (time,title,description,address,type) => ({id:id(),time,title,description,address:address||'',type:type||'other',done:false});
   const makeDay = (date,title,description,notes='',items=[],fixed=false) => ({date,title,description,notes,items,fixed});
-  const initialData=() => ({version:1,updatedAt:new Date().toISOString(),days: {
-    '2026-12-30':makeDay('2026-12-30','Chegada a Buenos Aires','Dia leve: aeroporto, apartamento, almoço tardio, compras e passeio ao entardecer.','Compras do dia 30: água, café da manhã, bebidas e ingredientes para a ceia de 31/12. Passeio opcional, conforme cansaço.',[
+  const initialData=() => ({version:1,planRevision:PLAN_REVISION,updatedAt:new Date().toISOString(),days: {
+    '2026-12-30':makeDay('2026-12-30','Chegada a Buenos Aires + Galileo River Dinner','Voo, check-in, almoço tardio e passeio no catamarã Galileo com jantar no Rio da Prata.','GALILEO RIVER DINNER: abertura 18h, navegação 19h–21h; apresentar-se 17h45 com voucher e documento. Embarque no Dique 1, em frente ao Madero Tango (Alicia Moreau de Justo e Brasil). O pacote River Dinner divulgado inclui jantar de 3 etapas, bebidas e show de tango após o desembarque; conferir exatamente os serviços e horários no voucher. Reserva/ingressos do dia 30 não confirmados neste roteiro. Compras no DIA são opcionais; se houver atraso na chegada, priorizar o barco.',[
       makeItem('05:20','GOL G3 1753 — Teresina → Brasília','Partida programada. Conferir portão e informações da companhia aérea.','','flight'),
-      makeItem('07:30','Conexão e café reforçado em Brasília','Priorizar imigração/controle de saída do país e o embarque internacional. Café se houver tempo.','','food'),
+      makeItem('07:30','Conexão e café reforçado em Brasília','Priorizar os procedimentos internacionais e o embarque. Café se houver tempo.','','food'),
       makeItem('09:20','GOL G3 7708 — Brasília → Buenos Aires','Partida internacional programada; horário local igual ao de Teresina.','','flight'),
-      makeItem('13:00','Pouso previsto no Aeroparque','Imigração, retirada de duas malas despachadas e saída do aeroporto. Prever aproximadamente 45–90 min para os procedimentos.',AEP,'flight'),
-      makeItem('14:30','Transfer até Puerto Madero','Táxi oficial ou transporte por aplicativo. Horário e trânsito variáveis; confirmar espaço para duas malas.',HOME_PM,'transport'),
-      makeItem('15:15','Check-in — Juana Manso 590','Entrada permitida a partir de 15h. Horário de chegada estimado; guardar bagagem e acomodar-se.',HOME_PM,'home'),
-      makeItem('16:00','Almoço tardio — Dandy Madero','Restaurante sugerido; confirmar funcionamento no dia e escolher o que estiver mais conveniente.',DANDY,'food'),
-      makeItem('17:15','Supermercado DIA — compras','Comprar água, café da manhã, bebidas e ingredientes para o Réveillon. Horários de feriado podem mudar.',DIA,'shop'),
-      makeItem('18:00','Voltar ao apartamento e descansar','Guardar compras, tomar água e descansar antes do passeio.',HOME_PM,'rest'),
-      makeItem('19:00','Passeio — Puente de la Mujer','Caminhada pelos diques; fotografias ao entardecer e reconhecimento da região para o Réveillon. Opcional.',BRIDGE,'visit'),
-      makeItem('20:30','Retorno ao apartamento','Jantar leve apenas se necessário; dormir cedo após a madrugada de viagem.',HOME_PM,'home')
+      makeItem('13:00','Pouso previsto no Aeroparque','Imigração, retirada de duas malas despachadas e saída do aeroporto. Procedimentos podem levar 45–90 minutos.',AEP,'flight'),
+      makeItem('14:30','Transfer até Puerto Madero','Táxi oficial ou transporte por aplicativo; confirmar espaço para duas malas. Tempo de viagem variável.',HOME_PM,'transport'),
+      makeItem('15:15','Check-in — Juana Manso 590','Entrada permitida a partir das 15h; chegada estimada. Acomodação rápida para não comprometer o passeio da noite.',HOME_PM,'home'),
+      makeItem('15:40','Almoço tardio — Dandy Madero','Refeição sem demora. Caso o voo atrase, fazer lanche rápido ou ir direto ao embarque.',DANDY,'food'),
+      makeItem('16:35','Supermercado DIA — compras rápidas (opcional)','Comprar apenas o essencial para 31/12. Se faltar tempo, adiar a compra para não perder o passeio.',DIA,'shop'),
+      makeItem('17:05','Retorno ao apartamento e saída para o Dique 1','Guardar compras, levar voucher e documentos e solicitar carro/app para o ponto de embarque. Não contar com uma caminhada longa.',HOME_PM,'transport'),
+      makeItem('17:45','Apresentação no embarque — Galileo','Dique 1, em frente ao Madero Tango. O acesso do operador abre às 18h; conferir endereço e instruções do voucher.',GALILEO,'visit'),
+      makeItem('19:00','Galileo River Dinner — navegação e jantar','Navegação prevista das 19h às 21h pelo Rio da Prata, jantar de 3 etapas e bebidas conforme pacote contratado. Sujeito ao clima e às condições do rio.',GALILEO,'food'),
+      makeItem('21:15','Show de tango após o desembarque (conforme ingresso)','O River Dinner + Tango divulgado inclui apresentação no Madero Tango após a navegação. Horário e participação devem ser verificados no voucher.',GALILEO,'visit'),
+      makeItem('23:00','Retorno ao apartamento — horário flexível','Retornar após o término da programação contratada. 23h é apenas referência, não um horário confirmado.',HOME_PM,'home')
     ],true),
     '2026-12-31':makeDay('2026-12-31','Réveillon em Puerto Madero','Dia em elaboração — ceia e comemoração da virada.','Em estudo: jantar no apartamento ou restaurante à la carte; saída perto da meia-noite para os diques e Puente de la Mujer. Ainda não há festa pública oficial confirmada.'),
     '2027-01-01':makeDay('2027-01-01','Mudança para Palermo Soho','Check-out de Puerto Madero, transfer e instalação na Gorriti 4762.','Confirmar horários de check-out e check-in antes de fixar a programação.'),
@@ -53,8 +57,49 @@
   let toastTimer=null;
 
   function load(){
-    try { const found = JSON.parse(localStorage.getItem(DATA_KEY)); if(isValid(found)) return found; } catch(e) {console.warn('Não foi possível ler dados anteriores',e);}
+    try {
+      const found = JSON.parse(localStorage.getItem(DATA_KEY));
+      if(isValid(found)){
+        if((found.planRevision || 1) < PLAN_REVISION) return migratePlan(found);
+        return found;
+      }
+    } catch(e) { console.warn('Não foi possível ler dados anteriores',e); }
     return initialData();
+  }
+  // Atualiza o roteiro-padrão do dia 30 sem apagar gastos ou outros dias já editados.
+  function migratePlan(found){
+    const day=found.days['2026-12-30'];
+    const legacyTitles=new Set([
+      'GOL G3 1753 — Teresina → Brasília',
+      'Conexão e café reforçado em Brasília',
+      'GOL G3 7708 — Brasília → Buenos Aires',
+      'Pouso previsto no Aeroparque',
+      'Transfer até Puerto Madero',
+      'Check-in — Juana Manso 590',
+      'Almoço tardio — Dandy Madero',
+      'Supermercado DIA — compras',
+      'Voltar ao apartamento e descansar',
+      'Passeio — Puente de la Mujer',
+      'Retorno ao apartamento'
+    ]);
+    const isOldPlan=day.items.some(x=>x.title==='Passeio — Puente de la Mujer');
+    const alreadyUpdated=day.items.some(x=>x.title.includes('Galileo'));
+    if(isOldPlan && !alreadyUpdated){
+      const fresh=initialData().days['2026-12-30'];
+      const customItems=day.items.filter(x=>!legacyTitles.has(x.title));
+      fresh.items=fresh.items.map(item=>{
+        const previous=day.items.find(old=>old.title===item.title);
+        return previous?{...item,id:previous.id,done:!!previous.done}:item;
+      }).concat(customItems).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+      const previousNotes=(day.notes||'').trim();
+      const legacyNotes='Compras do dia 30: água, café da manhã, bebidas e ingredientes para a ceia de 31/12. Passeio opcional, conforme cansaço.';
+      if(previousNotes && previousNotes!==legacyNotes) fresh.notes += '\n\nObservações anteriores: '+previousNotes;
+      found.days['2026-12-30']=fresh;
+    }
+    found.planRevision=PLAN_REVISION;
+    found.updatedAt=new Date().toISOString();
+    try { localStorage.setItem(DATA_KEY,JSON.stringify(found)); } catch(e) {console.warn('Não foi possível salvar atualização do roteiro',e);}
+    return found;
   }
   function isValid(obj){return !!(obj&&typeof obj==='object'&&obj.version===1&&obj.days&&DATE_LIST.every(d=>obj.days[d]&&Array.isArray(obj.days[d].items))&&Array.isArray(obj.expenses));}
   function save(){data.updatedAt=new Date().toISOString();try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}catch(e){toast('Armazenamento indisponível; exporte seu backup.');}}
@@ -120,7 +165,8 @@
     if(selectedDate==='2026-12-30')return [
       ['Transfer AEP → apartamento',routeURL([AEP,HOME_PM],'driving')],
       ['Almoço e compras a pé',routeURL([HOME_PM,DANDY,DIA,HOME_PM],'walking')],
-      ['Passeio ao entardecer',routeURL([HOME_PM,BRIDGE,HOME_PM],'walking')]
+      ['Apartamento → embarque Galileo (Dique 1)',routeURL([HOME_PM,GALILEO],'driving')],
+      ['Retorno ao apartamento após o passeio',routeURL([GALILEO,HOME_PM],'driving')]
     ];
     const addresses=data.days[selectedDate].items.map(x=>x.address).filter(Boolean);
     return addresses.length>=2?[['Paradas do dia (a pé)',routeURL(addresses,'walking')]]:addresses.length===1?[['Local do dia',mapURL(addresses[0])]]:[];
@@ -285,6 +331,7 @@
   function init(){
     renderDates();renderAgenda();renderExpenses();initEvents();
     if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+      navigator.serviceWorker.addEventListener('controllerchange',()=>window.location.reload());
       window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
     }
   }
