@@ -6,7 +6,10 @@ service cloud.firestore {
         && request.auth.token.email is string;
     }
     function owner(tripId) {
-      return signedIn() && request.auth.uid == tripId;
+      // Substitua pelo e-mail verificado do proprietário antes de publicar.
+      // O e-mail real é configurado exclusivamente no Console do Firebase.
+      return signedIn() && request.auth.uid == tripId
+        && request.auth.token.email == 'OWNER_GOOGLE_EMAIL_REPLACE_BEFORE_DEPLOY';
     }
     function member(members) {
       return signedIn() && request.auth.token.email in members;
