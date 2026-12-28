@@ -1,7 +1,7 @@
 /* Atualização de interface e dados: online primeiro, cache como alternativa offline. */
-const CACHE_NAME = 'ba-roteiro-static-v8';
-const CORE = ['./','./index.html','./styles.css','./storage.js','./app.js','./roteiro.json','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
-const ALWAYS_REFRESH = new Set(['index.html','app.js','storage.js','styles.css','roteiro.json','sw.js']);
+const CACHE_NAME = 'ba-roteiro-static-v9';
+const CORE = ['./','./index.html','./styles.css','./storage.js','./firebase-config.js','./sync-core.js','./cloud-sync.js','./app.js','./roteiro.json','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const ALWAYS_REFRESH = new Set(['index.html','app.js','storage.js','firebase-config.js','sync-core.js','cloud-sync.js','styles.css','roteiro.json','sw.js']);
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(()=>self.skipWaiting()));

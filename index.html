@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoQmspX1K7H6w=" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
   <script src="./storage.js" defer></script>
+  <script src="./firebase-config.js" defer></script>
+  <script src="./sync-core.js" defer></script>
+  <script src="./cloud-sync.js" defer></script>
   <script src="./app.js" defer></script>
   <title>Buenos Aires — Roteiro da Família</title>
 </head>
@@ -22,9 +25,10 @@
     <header class="masthead">
       <div class="topbar"><span class="brand-mark">BA<span class="brand-dot">●</span></span><span class="trip-tag">30 DEZ 2026 — 08 JAN 2027</span></div>
       <div class="mast-content">
-        <p class="eyebrow">NOSSA VIAGEM · APP VERSÃO 2.1.0</p>
+        <p class="eyebrow">NOSSA VIAGEM · APP VERSÃO 3.0.0</p>
         <h1>Buenos Aires <span>2026<span class="slash">/</span>27</span></h1>
         <p class="hero-subtitle">10 dias, 3 viajantes e uma cidade para descobrir.</p>
+        <p id="cloud-header-status" class="cloud-header-status" aria-live="polite">Dados apenas neste aparelho</p>
         <div class="hero-pills"><span>✈️ GOL via Brasília</span><span>🏡 Puerto Madero → Palermo Soho</span></div>
       </div>
       <div class="skyline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -84,12 +88,42 @@
         <div class="section-heading"><div><div class="eyebrow dark">VIAGEM</div><h2>Informações e dados</h2></div></div>
         <div class="setting-card"><h3>🏠 Hospedagens</h3><div class="setting-row"><span>30/12–01/01</span><strong>Juana Manso 590, Puerto Madero</strong></div><div class="setting-row"><span>01/01–08/01</span><strong>Gorriti 4762, Palermo Soho</strong></div></div>
         <div class="setting-card"><h3>✈️ Voos de ida</h3><div class="setting-row"><span>G3 1753</span><strong>Teresina → Brasília</strong></div><div class="setting-row"><span>G3 7708</span><strong>Brasília → Aeroparque · 13h00</strong></div></div>
-        <div class="setting-card"><h3>↻ Atualização do roteiro</h3><p class="muted">O roteiro oficial vem de um arquivo JSON publicado no GitHub. Ao abrir o aplicativo com internet, ele consulta a versão mais recente e preserva suas alterações feitas no celular.</p><button id="btn-check-update" class="btn btn-primary">↻ Verificar atualizações agora</button><p class="tiny-muted" id="baseline-status">Armazenamento local: IndexedDB. Os dados não são compartilhados automaticamente entre aparelhos.</p></div>
-        <div class="setting-card"><h3>☁️ Backup e transferência</h3><p class="muted">As edições, despesas e limites de orçamento são salvos em um banco IndexedDB neste aparelho, com cópia de segurança no navegador. O roteiro-padrão publicado é atualizado online. Para levar edições locais a outro celular, exporte um arquivo JSON e importe no outro.</p><div class="setting-buttons"><button id="btn-export" class="btn btn-primary">↓ Exportar backup</button><label class="btn btn-outline file-label" for="input-import">↑ Importar backup</label><input type="file" id="input-import" accept="application/json,.json" hidden></div><p class="tiny-muted">Importar substitui a agenda, as despesas e o orçamento atualmente salvos neste aparelho. Guarde o backup em local seguro.</p></div>
+        <div class="setting-card"><h3>↻ Atualização do roteiro</h3><p class="muted">O roteiro oficial vem de um arquivo JSON publicado no GitHub. Ao abrir o aplicativo com internet, ele consulta a versão mais recente e preserva suas alterações feitas no celular.</p><button id="btn-check-update" class="btn btn-primary">↻ Verificar atualizações agora</button><p class="tiny-muted" id="baseline-status">Armazenamento local: IndexedDB. Confira a situação da sincronização abaixo.</p></div>
+        <div class="setting-card cloud-card">
+          <h3>☁️ Sincronização da viagem</h3>
+          <p id="cloud-status" class="cloud-status" aria-live="polite">Dados apenas neste aparelho</p>
+          <p id="cloud-account" class="tiny-muted">Nenhuma conta conectada.</p>
+          <p class="muted">Faça login com a mesma conta Google no celular e no computador. No primeiro acesso, conecte pelo celular que já contém os gastos. O aplicativo continua funcionando offline.</p>
+          <div class="setting-buttons">
+            <button id="cloud-login" type="button" class="btn btn-primary">Entrar com Google</button>
+            <button id="cloud-connect" type="button" class="btn btn-primary" hidden>Conectar minha viagem</button>
+            <button id="cloud-join" type="button" class="btn btn-outline" hidden>Entrar em viagem compartilhada</button>
+            <button id="cloud-now" type="button" class="btn btn-primary" hidden>↻ Sincronizar agora</button>
+            <button id="cloud-disconnect" type="button" class="btn btn-outline" hidden>Desvincular aparelho</button>
+            <button id="cloud-logout" type="button" class="btn btn-outline" hidden>Sair da conta</button>
+          </div>
+          <div id="cloud-conflicts" class="cloud-conflicts" hidden>
+            <strong>Alterações em conflito</strong><p id="cloud-conflict-text"></p>
+            <p>As demais mudanças serão mescladas. Escolha a versão para os itens em conflito.</p>
+            <div class="setting-buttons"><button id="cloud-use-local" type="button" class="btn btn-outline">Manter deste aparelho</button><button id="cloud-use-remote" type="button" class="btn btn-outline">Manter da nuvem</button></div>
+          </div>
+          <p id="cloud-share" class="tiny-muted cloud-share" hidden></p>
+          <button id="cloud-copy" type="button" class="btn btn-outline small" hidden>Copiar código da viagem</button>
+          <div id="cloud-members-panel" class="cloud-members-panel" hidden>
+            <h4>Integrantes autorizados</h4>
+            <p class="muted">Autorize a conta Google do integrante e envie o código da viagem. Ele poderá ler e editar todos os dados.</p>
+            <label for="cloud-member-email">E-mail Google</label>
+            <div class="cloud-member-form"><input id="cloud-member-email" type="email" placeholder="nome@gmail.com" autocomplete="off"><button id="cloud-add-member" type="button" class="btn btn-outline">Autorizar</button></div>
+            <div id="cloud-members"></div>
+          </div>
+          <button id="cloud-backup" type="button" class="btn btn-outline small" hidden>↓ Cópia anterior à sincronização</button>
+          <button id="cloud-conflict-backup" type="button" class="btn btn-outline small" hidden>↓ Cópia anterior ao conflito</button>
+        </div>
+        <div class="setting-card"><h3>☁️ Backup e transferência</h3><p class="muted">As edições, despesas e limites de orçamento são salvos em um banco IndexedDB neste aparelho, com cópia de segurança no navegador. O roteiro-padrão publicado é atualizado online. Use o backup JSON como cópia independente. Para importar um backup completo, desvincule a sincronização antes.</p><div class="setting-buttons"><button id="btn-export" class="btn btn-primary">↓ Exportar backup</button><label class="btn btn-outline file-label" for="input-import">↑ Importar backup</label><input type="file" id="input-import" accept="application/json,.json" hidden></div><p class="tiny-muted">Importar substitui a agenda, as despesas e o orçamento atualmente salvos neste aparelho. Guarde o backup em local seguro.</p></div>
         <div class="setting-card"><h3>🗺️ Mapa do Google</h3><p class="muted">Navegar e abrir rotas utiliza os links gratuitos do Google Maps. O mapa interativo nesta versão utiliza dados do OpenStreetMap, não a Google Maps JavaScript API.</p><button id="btn-favorites" class="btn btn-outline">↗ Minha lista salva no Google Maps</button></div>
         <div class="setting-card"><h3>📱 Instalação no Android</h3><p class="muted">A versão publicada carrega automaticamente novas revisões do roteiro online e preserva edições feitas neste aparelho. Para instalar no Chrome, abra ⋮ → “Instalar aplicativo” (o texto pode variar).</p></div>
-        <div class="setting-card danger-card"><h3>Restaurar programação inicial</h3><p class="muted">Apaga as edições feitas neste aparelho e carrega novamente o roteiro original.</p><button id="btn-reset" class="btn btn-danger">Restaurar dados iniciais</button></div>
-        <div class="build-version">Buenos Aires • versão 2.1.0 · 28/12/2026</div>
+        <div class="setting-card danger-card"><h3>Restaurar programação inicial</h3><p class="muted">Apaga as edições feitas neste aparelho e carrega novamente o roteiro original. Desvincule a nuvem antes de restaurar.</p><button id="btn-reset" class="btn btn-danger">Restaurar dados iniciais</button></div>
+        <div class="build-version">Buenos Aires • versão 3.0.0 · 28/12/2026</div>
       </section>
     </main>
     <footer class="footer">Feito para acompanhar o ritmo da viagem. <span>¡Buen viaje! ✦</span></footer>

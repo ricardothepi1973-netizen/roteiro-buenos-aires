@@ -44,3 +44,34 @@ Checagem de sintaxe dos scripts, existência de arquivos e testes da mesclagem d
 - Os novos campos são opcionais no estado existente, sem alterar o esquema do IndexedDB, o `roteiro.json` (revisão 4) ou o formato-base do backup. Gastos antigos aparecem como “Sem categoria”.
 
 Teste de regressão do controle financeiro (DOM e armazenamento simulados): `node tests/finance.test.cjs` a partir da raiz. A validação visual e do service worker em Android real continua necessária.
+
+## Versão 3.0.0 (ramo de homologação) — sincronização familiar
+
+A versão 2.1.0 em `main` permanece estável enquanto a nuvem não for configurada e validada. A revisão 4 do roteiro e o armazenamento IndexedDB permanecem intactos. A tela de ajustes contém login, vinculação, status, atualização manual, autorização de integrantes e cópias anteriores à sincronização.
+
+### Preparação do Firebase (projeto regular, plano gratuito quando suficiente)
+
+1. Crie um projeto próprio no [Firebase Console](https://console.firebase.google.com/). Não habilite serviços pagos nem Analytics se desnecessários. Crie um app Web.
+2. Em Authentication → Sign-in method, ative Google e selecione um e-mail de suporte. Em Settings → Authorized domains, adicione `ricardothepi1973-netizen.github.io` (e o domínio de homologação, se utilizado).
+3. Crie a base Firestore em modo de produção. Escolha a localização adequadamente antes de criar (não é possível alterá-la depois).
+4. Publique integralmente `firestore.rules` na aba Regras do Firestore. **Nunca** use regras de leitura e escrita abertas. A regra restringe acesso ao UID proprietário ou integrante autenticado com e-mail verificado e autorizado. Não permite listar todas as viagens ou excluí-las.
+5. Copie o objeto de configuração do app Web para `firebase-config.js` como `window.BAFirebaseConfig = { ... };`. É configuração pública Web, não credencial administrativa. Nunca inclua arquivo de conta de serviço, senha, token de administrador ou segredo OAuth.
+6. Antes de unir o ramo à versão publicada, teste o login Google, a aplicação das regras (conta proprietária, integrante autorizado, visitante não autorizado), a recuperação local offline, a reconexão e a instalação Android. Não publique o código sem a configuração e as regras efetivamente ativas.
+
+### Migração e uso
+
+1. No **celular que já possui os gastos**, exporte o backup JSON em Ajustes; guarde-o em local seguro.
+2. Após a versão 3.0.0 estar publicada, entre com a conta Google nesse aparelho e selecione **Conectar minha viagem**. Confirme a criação da base com os dados do celular.
+3. Aguarde o status sincronizado. No computador, entre com **a mesma conta** e conecte a viagem existente. Depois de confirmação, o roteiro e orçamento da nuvem passam a ser usados nesse PC; gastos locais com IDs diferentes são incorporados e a cópia anterior ao ingresso fica disponível para download.
+4. Para outra conta Google, o proprietário pode autorizar o e-mail em Ajustes; envie o código da viagem ao integrante. Ele entra com a própria conta, escolhe **Entrar em viagem compartilhada** e fornece o código. O código por si só não concede acesso.
+5. Offline, a agenda e os gastos continuam disponíveis no IndexedDB. Ao voltar a conexão, o app compara com a última base confirmada e executa transações Firestore. Alterações em entidades diferentes são combinadas; alterações concorrentes incompatíveis na mesma entidade exigem escolha explícita. Desvincular para de sincronizar sem apagar a cópia local. Sair da conta não apaga os dados deste aparelho. Backup completo ou reset ficam bloqueados enquanto há vínculo, para evitar apagar dados da família na nuvem.
+6. Mantenha backups independentes: dados locais e na nuvem não são uma estratégia de backup versionado. O limite do estado sincronizado é propositalmente conservador (150 mil caracteres). Valores não são convertidos entre moedas.
+
+### Testes de homologação
+
+```sh
+node tests/finance.test.cjs
+node tests/cloud.test.cjs
+```
+
+Testes executados: regressões da agenda e do financeiro, união de alterações em registros distintos, detecção de conflitos, transferência de etapa, exclusão, primeira migração e manutenção da revisão. O ambiente Firebase real e as regras ainda devem ser validados antes da publicação.

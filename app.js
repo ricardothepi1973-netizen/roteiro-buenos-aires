@@ -188,13 +188,14 @@
     }
   }
   
-  function save(){
+  function save(notifyCloud=true){
     sortAllDays();
     data.updatedAt=new Date().toISOString();
     try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}
     catch(e){toast('Armazenamento local indisponível; exporte o backup.');}
     clearTimeout(saveTimer);
     saveTimer=setTimeout(()=>persistDB(),180);
+    if(notifyCloud)window.BACloud?.changed();
   }
   
   async function refreshPublishedData(silent=false){
@@ -222,7 +223,7 @@
       }
       publishedBaseline=remote;
       save();
-      const stateLabel=$('#baseline-status');if(stateLabel)stateLabel.textContent=`Base publicada: revisão ${remote.revision} · Dados locais em IndexedDB · Sem sincronização entre celulares.`;
+      const stateLabel=$('#baseline-status');if(stateLabel)stateLabel.textContent=`Base publicada: revisão ${remote.revision} · Dados locais em IndexedDB.`;
       if(!silent&&!changed)toast('Roteiro conferido: nenhuma alteração nova.');
       return {ok:true,changed};
     }catch(err){
@@ -427,18 +428,20 @@
     save();renderAgenda();
   }
     function exportBackup(){
-    const content=JSON.stringify(data,null,2);
+    const backup=cloneValue(data);delete backup.cloudSync;
+    const content=JSON.stringify(backup,null,2);
     const url=URL.createObjectURL(new Blob([content],{type:'application/json'}));
     const a=document.createElement('a');a.href=url;a.download=`buenos-aires-roteiro-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup exportado. Guarde o arquivo!');
   }
   async function importBackup(file){
     if(!file)return;
+    if(window.BACloud?.attached()){toast('Desvincule a nuvem antes de importar um backup completo.');$('#input-import').value='';return;}
     if(file.size>2_000_000){toast('Arquivo muito grande.');return;}
     try{
       const content=await file.text();const incoming=JSON.parse(content);
       if(!isValid(incoming)){toast('Arquivo de backup incompatível.');return;}
       if(!confirm('Importar irá SUBSTITUIR os dados atuais deste aparelho. Continuar?'))return;
-      data=incoming;sortAllDays();save();renderDates();renderAgenda();renderExpenses();renderMapLinks();toast('Backup importado com sucesso.');
+      delete incoming.cloudSync;data=incoming;sortAllDays();save();renderDates();renderAgenda();renderExpenses();renderMapLinks();toast('Backup importado com sucesso.');
     }catch(e){toast('Falha ao importar. Verifique o arquivo.');}
     $('#input-import').value='';
   }
@@ -518,7 +521,7 @@
     $('#btn-export').addEventListener('click',exportBackup);
     $('#input-import').addEventListener('change',e=>importBackup(e.target.files[0]));
     $('#btn-favorites').addEventListener('click',()=>window.open(FAVORITES,'_blank','noopener,noreferrer'));
-    $('#btn-reset').addEventListener('click',()=>{if(!confirm('Apagar todas as edições, gastos e orçamento deste aparelho? Esta ação não pode ser desfeita.'))return;data=publishedBaseline&&publishedValid(publishedBaseline)?{...initialData(),days:cloneValue(publishedBaseline.days),baseRevision:publishedBaseline.revision}:initialData();sortAllDays();save();changeDate(DATE_LIST[0]);renderExpenses();toast('Roteiro publicado restaurado.');});
+    $('#btn-reset').addEventListener('click',()=>{if(window.BACloud?.attached()){toast('Desvincule a nuvem antes de restaurar.');return;}if(!confirm('Apagar todas as edições, gastos e orçamento deste aparelho? Esta ação não pode ser desfeita.'))return;data=publishedBaseline&&publishedValid(publishedBaseline)?{...initialData(),days:cloneValue(publishedBaseline.days),baseRevision:publishedBaseline.revision}:initialData();sortAllDays();save();changeDate(DATE_LIST[0]);renderExpenses();toast('Roteiro publicado restaurado.');});
     window.addEventListener('storage',e=>{if(e.key===DATA_KEY){data=load();renderDates();renderAgenda();renderExpenses();}});
   }
 
@@ -581,6 +584,17 @@
   async function init(){
     await hydrateData();
     renderDates();renderAgenda();renderExpenses();initEvents();
+    window.BACloud?.start({
+      get:()=>cloneValue(data),
+      apply:(next,metadata)=>{
+        data={...cloneValue(next),cloudSync:cloneValue(metadata)};
+        save(false);renderDates();renderAgenda();renderExpenses();renderMapLinks();
+        if(currentTab==='mapa')renderMap();
+      },
+      detach:()=>{delete data.cloudSync;save(false);},
+      editing:()=>!!document.querySelector('dialog[open]')||document.activeElement===$('#day-notes'),
+      notify:toast
+    });
     const status=$('#baseline-status');if(status)status.textContent=`Base publicada: revisão ${data.baseRevision||3} · Edições locais preservadas no IndexedDB.`;
     if(didReceiveUpdate)toast('Roteiro atualizado. Alterações locais preservadas.');
     if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){

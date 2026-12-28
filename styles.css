@@ -32,3 +32,18 @@
 .expense-stop,.linked-expense{color:#247c78;font-size:11px}
 .linked-expense{background:#edf7f4;padding:10px;border-radius:9px;line-height:1.45}
 @media(max-width:560px){#page-gastos .spend-grid{grid-template-columns:1fr}#page-gastos .metric{padding:12px 14px}#page-gastos .metric strong{font-size:21px}.budget-info{margin-top:7px}.finance-filters{grid-template-columns:1fr 1fr}.finance-filters label:first-child{grid-column:1/-1}}
+
+/* Status e controles da sincronização. */
+[hidden]{display:none!important}
+.cloud-header-status{font-size:11px;color:#d5e9e4;margin:4px 0 14px;line-height:1.4}
+.cloud-card .cloud-status{font-weight:800;color:var(--teal-dark);font-size:13px;margin:0 0 10px;overflow-wrap:anywhere}
+.cloud-card .setting-buttons{margin:10px 0}
+.cloud-card .cloud-share{overflow-wrap:anywhere;user-select:all}
+.cloud-members-panel{border-top:1px solid var(--border);margin:14px 0;padding-top:14px}
+.cloud-members-panel h4{margin:0 0 8px;font-size:14px}
+.cloud-members-panel label{font-size:11px;font-weight:800;color:#405c6d}
+.cloud-member-form,.cloud-member{display:flex;align-items:center;gap:8px;margin:7px 0}
+.cloud-member-form input{min-width:0}
+.cloud-member{justify-content:space-between;font-size:12px;overflow-wrap:anywhere}
+.cloud-conflicts{background:#fff3db;border:1px solid #f0d6a1;border-radius:12px;padding:12px;margin-top:12px;font-size:12px}
+.cloud-card #cloud-backup{margin-top:12px}

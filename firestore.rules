@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+    function owner(tripId) {
+      return signedIn() && request.auth.uid == tripId;
+    }
+    function member(members) {
+      return signedIn() && request.auth.token.email in members;
+    }
+    function validDocument(doc) {
+      return doc.keys().hasAll(['schema','revision','payload','members'])
+        && doc.keys().hasOnly(['schema','revision','payload','members'])
+        && doc.schema == 1 && doc.revision is int && doc.revision >= 1
+        && doc.payload is string && doc.payload.size() <= 150000
+        && doc.members is list && doc.members.size() <= 10;
+    }
+    match /familyTrips/{tripId} {
+      allow get: if owner(tripId) || member(resource.data.members);
+      allow list: if false;
+      allow create: if owner(tripId) && validDocument(request.resource.data)
+        && request.resource.data.revision == 1
+        && request.resource.data.members.size() == 0;
+      allow update: if validDocument(request.resource.data) && (
+        (owner(tripId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members']))
+        || ((owner(tripId) || member(resource.data.members))
+          && request.resource.data.members == resource.data.members
+          && request.resource.data.schema == resource.data.schema
+          && request.resource.data.revision == resource.data.revision + 1)
+      );
+      allow delete: if false;
+    }
+  }
+}
