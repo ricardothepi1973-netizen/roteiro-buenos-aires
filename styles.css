@@ -3,3 +3,32 @@
 @media(max-width:560px){.actions-wrap .btn-subtle{grid-column:1/-1}.masthead{min-height:247px;padding:19px 20px 34px}.mast-content{margin-top:28px}.masthead h1{font-size:39px}.trip-tag{font-size:8px;letter-spacing:.6px}.main-content{padding:22px 16px 36px}.legend{font-size:9px}.section-heading h2{font-size:22px}.date-chip{flex-basis:64px}.actions-wrap{display:grid;grid-template-columns:1fr 1fr}.btn{font-size:11px;padding:10px}.tab{font-size:11px;padding:10px 2px}.tab>span{font-size:14px}.timeline{margin-left:9px;padding-left:19px}.timeline-item:before{left:-26px}.timeline-item{padding:13px 12px 10px}.stop-title{font-size:14px}.small-action{font-size:10px;padding:5px 6px}.map-box{height:300px}.setting-card{padding:15px}.setting-row{flex-direction:column;gap:3px!important}.setting-row strong{text-align:left}.metric{padding:13px 10px}.metric strong{font-size:20px}}
 
 .btn-subtle{background:#f0f6f5;color:#28727a;border:1px solid #dae9e7}.inline-check{display:flex!important;align-items:center;gap:10px}.inline-check input{width:auto!important;margin:0!important}.inline-check{cursor:pointer}.actions-wrap .btn-subtle{flex:0 1 auto}
+
+/* Controle financeiro — mantém o estilo e as medidas da interface 2.0.2. */
+.finance-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}
+.finance-heading h3{font:700 16px/1.25 Outfit,sans-serif;margin:0}
+#page-gastos .spend-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#page-gastos .metric{min-width:0;padding:14px 12px}
+#page-gastos .metric strong{font-size:clamp(15px,2.5vw,23px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.budget-info{font-size:11px;line-height:1.45;margin-top:10px;color:#456d73;overflow-wrap:anywhere}
+.budget-info progress{width:100%;height:7px;display:block;border:0;border-radius:10px;margin:8px 0;overflow:hidden;appearance:none}
+.budget-info progress::-webkit-progress-bar{background:#dbe8e4;border-radius:10px}
+.budget-info progress::-webkit-progress-value{background:var(--teal);border-radius:10px}
+.budget-info progress.over-budget::-webkit-progress-value{background:var(--danger)}
+.budget-balance.over-budget{color:var(--danger);font-weight:800}
+.finance-filters{display:grid;grid-template-columns:1.3fr 1.2fr .8fr;gap:10px;padding:13px;background:#f8fafb;border:1px solid var(--border);border-radius:14px}
+.finance-filters label{font-size:11px;font-weight:800;color:#405c6d;min-width:0}
+.finance-filters select{display:block;padding:9px 7px;margin-top:6px;font-size:12px;min-width:0}
+.finance-breakdown{margin-top:22px}
+.finance-filter-summary{margin:0 0 10px;font-weight:700;overflow-wrap:anywhere}
+.expense-categories{border:1px solid var(--border);border-radius:12px;padding:0 12px}
+.expense-categories>p{margin:12px 0}
+.category-row{display:flex;justify-content:space-between;gap:16px;font-size:12px;padding:11px 0;align-items:baseline}
+.category-row+.category-row{border-top:1px solid var(--border)}
+.category-row strong{text-align:right;color:#1a6569;overflow-wrap:anywhere;max-width:60%}
+.expense-main{flex:1;min-width:0;overflow-wrap:anywhere}
+.expense-side{display:flex;flex-direction:column;align-items:flex-end;flex:0 1 auto;max-width:48%;min-width:0;gap:4px}
+.expense .amount{white-space:normal;overflow-wrap:anywhere;text-align:right;font-variant-numeric:tabular-nums}
+.expense-stop,.linked-expense{color:#247c78;font-size:11px}
+.linked-expense{background:#edf7f4;padding:10px;border-radius:9px;line-height:1.45}
+@media(max-width:560px){#page-gastos .spend-grid{grid-template-columns:1fr}#page-gastos .metric{padding:12px 14px}#page-gastos .metric strong{font-size:21px}.budget-info{margin-top:7px}.finance-filters{grid-template-columns:1fr 1fr}.finance-filters label:first-child{grid-column:1/-1}}

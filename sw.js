@@ -1,5 +1,5 @@
 /* Atualização de interface e dados: online primeiro, cache como alternativa offline. */
-const CACHE_NAME = 'ba-roteiro-static-v7';
+const CACHE_NAME = 'ba-roteiro-static-v8';
 const CORE = ['./','./index.html','./styles.css','./storage.js','./app.js','./roteiro.json','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 const ALWAYS_REFRESH = new Set(['index.html','app.js','storage.js','styles.css','roteiro.json','sw.js']);
 

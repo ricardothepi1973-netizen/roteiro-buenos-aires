@@ -1,4 +1,4 @@
-# Buenos Aires — Roteiro da Família (PWA v2.0)
+# Buenos Aires — Roteiro da Família (PWA v2.1.0)
 
 Aplicativo Android instalável pelo Chrome: https://ricardothepi1973-netizen.github.io/roteiro-buenos-aires/
 
@@ -34,3 +34,13 @@ Na data de origem, toque em **Mover data** ou **Editar**, escolha a nova data e 
 ## Testes realizados
 
 Checagem de sintaxe dos scripts, existência de arquivos e testes da mesclagem de revisões, incluindo etapas movidas, horários editados, etapas novas e preservação de despesas. Falta validar a experiência visual em um Android real.
+
+## Controle financeiro (v2.1.0)
+
+- Registre despesas em BRL, ARS ou USD, com categoria, data e forma de pagamento opcional; edite ou exclua os lançamentos.
+- No roteiro, toque em **Gasto** para lançar uma despesa vinculada à etapa. Transferir ou excluir a etapa não altera o registro da despesa nem a data do pagamento.
+- Em **Gastos**, defina limites independentes por moeda em **Orçamento**. Totais e saldo são calculados sobre toda a viagem; os filtros de dia, moeda e categoria afetam apenas o resumo filtrado e a lista.
+- Não há consulta ou conversão de câmbio. Não lance uma mesma compra em duas moedas.
+- Os novos campos são opcionais no estado existente, sem alterar o esquema do IndexedDB, o `roteiro.json` (revisão 4) ou o formato-base do backup. Gastos antigos aparecem como “Sem categoria”.
+
+Teste de regressão do controle financeiro (DOM e armazenamento simulados): `node tests/finance.test.cjs` a partir da raiz. A validação visual e do service worker em Android real continua necessária.

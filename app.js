@@ -17,6 +17,9 @@
   const PLAN_REVISION = 3;
   const DATE_LIST = ['2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07','2027-01-08'];
   const CATEGORIES = {flight:'✈️',transport:'🚕',home:'🏠',food:'🍽️',shop:'🛒',visit:'📍',rest:'☕',other:'📌'};
+  const EXPENSE_CURRENCIES=['BRL','ARS','USD'];
+  const EXPENSE_CATEGORIES={food:'Alimentação',transport:'Transporte',home:'Hospedagem',shop:'Compras',market:'Supermercado',visit:'Passeios e ingressos',flight:'Passagens e bagagens',other:'Outros',uncategorized:'Sem categoria'};
+  const EXPENSE_PAYMENTS={wise:'Wise',card:'Cartão',cash:'Dinheiro',pix:'Pix',other:'Outro'};
   const $ = sel => document.querySelector(sel);
   const $$ = sel => [...document.querySelectorAll(sel)];
   const id = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2,9);
@@ -51,13 +54,14 @@
     '2027-01-08':makeDay('2027-01-08','Volta ao Brasil','Deixar o apartamento e seguir para o Aeroparque com folga.','Chegada a Teresina prevista para 00h45 do dia 09/01/2027.',[
       makeItem('13:35','Voo de retorno — saída do AEP','Partida prevista do Aeroparque; confirmar número, horário e check-in diretamente na GOL.',AEP,'flight')
     ])
-  }, expenses:[]});
+  }, expenses:[], budgets:{}});
 
   let data = load();
   let editingSourceDate = null;
   let selectedDate = (()=>{const saved=localStorage.getItem(SELECTED_KEY),today=new Date().toLocaleDateString('en-CA');return DATE_LIST.includes(saved)?saved:(DATE_LIST.includes(today)?today:DATE_LIST[0]);})();
   let currentTab='agenda';
   let editingId = null;
+  let editingExpenseId=null, expenseLink=null;
   let map = null, mapMarkers = null, mapLine = null, mapRequest=0;
   let toastTimer=null;
 
@@ -250,7 +254,7 @@
 
   function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function prettyDate(date,opts){const d=new Date(`${date}T12:00:00`);return d.toLocaleDateString('pt-BR',opts||{weekday:'long',day:'numeric',month:'long'});}
-  function currency(n,code){return Number(n).toLocaleString('pt-BR',{style:'currency',currency:code,maximumFractionDigits:code==='ARS'?0:2});}
+  function currency(n,code){return Number(n).toLocaleString('pt-BR',{style:'currency',currency:code,minimumFractionDigits:2,maximumFractionDigits:2});}
   function stopHTML(s,i){
     const done=!!s.done;
     return `<article class="timeline-item ${done?'checked':''}">
@@ -263,6 +267,7 @@
         ${selectedDate==='2026-12-30'&&s.title.includes('Galileo')?`<a class="small-action" href="${escapeHTML(GALILEO_BOOKING)}" target="_blank" rel="noopener noreferrer">↗ Galileo</a>`:''}
         <button class="small-action" data-action="edit" data-id="${escapeHTML(s.id)}">✎ Editar</button>
         <button class="small-action" data-action="move" data-id="${escapeHTML(s.id)}">⇄ Mover data</button>
+        <button class="small-action" data-action="expense" data-id="${escapeHTML(s.id)}">＄ Gasto${data.expenses.filter(e=>e.stopId===s.id).length?' ('+data.expenses.filter(e=>e.stopId===s.id).length+')':''}</button>
         <span class="tool-spacer"></span>
         <span class="tiny-muted">Ordem por horário</span>
         <button class="small-action danger" data-action="delete" data-id="${escapeHTML(s.id)}" aria-label="Excluir parada">✕</button>
@@ -291,13 +296,64 @@
     $('#items-list').innerHTML=day.items.length?day.items.map(stopHTML).join(''):'<div class="empty-block">Ainda não há horários definidos para este dia.<br>Toque em <strong>Adicionar parada</strong> para começar.</div>';
     $('#day-notes').value=day.notes||'';
   }
-    function renderExpenses(){
-    const sums={BRL:0,ARS:0};
-    for(const x of data.expenses){if(sums[x.currency]!==undefined)sums[x.currency]+=Number(x.amount)||0;}
-    $('#total-brl').textContent=currency(sums.BRL,'BRL');
-    $('#total-ars').textContent=currency(sums.ARS,'ARS');
-    const ordered=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date));
-    $('#expenses-list').innerHTML=ordered.length?ordered.map(e=>`<div class="expense"><div><strong>${escapeHTML(e.title)}</strong><small>${escapeHTML(prettyDate(e.date,{day:'numeric',month:'short'}))}</small></div><div class="amount">${escapeHTML(currency(e.amount,e.currency))} <button class="small-action danger" data-expense-delete="${escapeHTML(e.id)}" aria-label="Excluir despesa">✕</button></div></div>`).join(''):'<div class="empty-block">Nenhum gasto registrado ainda.<br>Use “Novo gasto” durante a viagem.</div>';
+  function expenseCategory(e){return Object.hasOwn(EXPENSE_CATEGORIES,e.category)?e.category:'uncategorized';}
+  function amountCents(n){const value=Number(n);return Number.isFinite(value)&&value>0&&value<=999999999.99?Math.round(value*100):0;}
+  function moneySums(entries){
+    const sums={BRL:0,ARS:0,USD:0};
+    for(const e of entries)if(EXPENSE_CURRENCIES.includes(e.currency))sums[e.currency]+=amountCents(e.amount);
+    return sums;
+  }
+  function formatSums(sums){return EXPENSE_CURRENCIES.filter(c=>sums[c]>0).map(c=>currency(sums[c]/100,c)).join(' · ')||'Nenhum gasto';}
+  function getBudget(code){return amountCents(data.budgets?.[code]);}
+  function renderBudget(code,spent){
+    const el=$('#budget-'+code.toLowerCase()),limit=getBudget(code);
+    if(!limit){el.innerHTML='<span class="muted">Sem limite definido</span>';return;}
+    const remaining=limit-spent, percent=Math.round(spent/limit*100);
+    el.innerHTML=`<div class="budget-limit">Limite: ${escapeHTML(currency(limit/100,code))}</div>
+      <progress aria-label="Orçamento utilizado em ${code}" max="${limit}" value="${Math.min(spent,limit)}" class="${remaining<0?'over-budget':''}"></progress>
+      <div class="budget-balance ${remaining<0?'over-budget':''}">${remaining<0?'Excedido em':'Disponível:'} ${escapeHTML(currency(Math.abs(remaining)/100,code))} · ${percent}% usado</div>`;
+  }
+  function categoryOptions(){return Object.entries(EXPENSE_CATEGORIES).map(([key,label])=>`<option value="${key}">${escapeHTML(label)}</option>`).join('');}
+  function stopForExpense(e){
+    if(e.stopId)for(const day of Object.values(data.days)){
+      const stop=day.items.find(s=>s.id===e.stopId);
+      if(stop)return stop;
+    }
+    return null;
+  }
+  function renderExpenses(){
+    const sums=moneySums(data.expenses);
+    for(const c of EXPENSE_CURRENCIES){$('#total-'+c.toLowerCase()).textContent=currency(sums[c]/100,c);renderBudget(c,sums[c]);}
+    const dateFilter=$('#expense-filter-date').value,categoryFilter=$('#expense-filter-category').value||'all',currencyFilter=$('#expense-filter-currency').value;
+    const filtered=data.expenses.filter(e=>(dateFilter!=='day'||e.date===selectedDate)&&(categoryFilter==='all'||expenseCategory(e)===categoryFilter)&&(currencyFilter==='all'||e.currency===currencyFilter));
+    $('#expense-filter-summary').textContent=(dateFilter==='day'?prettyDate(selectedDate,{day:'numeric',month:'long'})+' · ':'Toda a viagem · ')+formatSums(moneySums(filtered));
+    const groups=Object.entries(EXPENSE_CATEGORIES).map(([category,label])=>({label,entries:filtered.filter(e=>expenseCategory(e)===category)})).filter(g=>g.entries.length);
+    $('#expense-categories').innerHTML=groups.length?groups.map(g=>`<div class="category-row"><span>${escapeHTML(g.label)}</span><strong>${escapeHTML(formatSums(moneySums(g.entries)))}</strong></div>`).join(''):'<p class="muted sm">Nenhum gasto para resumir.</p>';
+    const ordered=[...filtered].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    $('#expense-count').textContent=`${ordered.length} ${ordered.length===1?'gasto':'gastos'}`;
+    $('#expenses-list').innerHTML=ordered.length?ordered.map(e=>{
+      const stop=stopForExpense(e),linkLabel=stop?.title||e.stopTitle,details=[prettyDate(e.date,{day:'numeric',month:'short',year:'2-digit'}),EXPENSE_CATEGORIES[expenseCategory(e)],Object.hasOwn(EXPENSE_PAYMENTS,e.payment)?EXPENSE_PAYMENTS[e.payment]:null].filter(Boolean);
+      return `<article class="expense"><div class="expense-main"><strong>${escapeHTML(e.title)}</strong><small>${escapeHTML(details.join(' · '))}</small>${linkLabel?`<small class="expense-stop">↳ ${escapeHTML(linkLabel)}${stop?'':' (etapa removida)'}</small>`:''}</div>
+        <div class="expense-side"><span class="amount">${escapeHTML(EXPENSE_CURRENCIES.includes(e.currency)?currency(Number(e.amount),e.currency):String(e.amount)+' '+e.currency)}</span><div><button class="small-action" data-expense-edit="${escapeHTML(e.id)}">✎ Editar</button><button class="small-action danger" data-expense-delete="${escapeHTML(e.id)}" aria-label="Excluir despesa">✕</button></div></div></article>`;
+    }).join(''):'<div class="empty-block">'+(data.expenses.length?'Nenhum gasto corresponde aos filtros.':'Nenhum gasto registrado ainda.<br>Use “Novo gasto” durante a viagem.')+'</div>';
+  }
+  function openExpense(existing=null,stop=null){
+    editingExpenseId=existing?.id||null;
+    expenseLink=existing?.stopId?{stopId:existing.stopId,stopTitle:existing.stopTitle||stopForExpense(existing)?.title||''}:stop?{stopId:stop.id,stopTitle:stop.title}:null;
+    $('#expense-dialog-title').textContent=existing?'Editar gasto':'Novo gasto';
+    $('#expense-title').value=existing?.title||stop?.title.slice(0,120)||'';
+    $('#expense-amount').value=existing?.amount??'';
+    $('#expense-currency').value=EXPENSE_CURRENCIES.includes(existing?.currency)?existing.currency:'ARS';
+    $('#expense-date').value=existing?.date||selectedDate;
+    $('#expense-category').value=existing?expenseCategory(existing):(stop&&Object.hasOwn(EXPENSE_CATEGORIES,stop.type)?stop.type:'uncategorized');
+    $('#expense-payment').value=Object.hasOwn(EXPENSE_PAYMENTS,existing?.payment)?existing.payment:'';
+    const linked=$('#expense-linked');linked.classList.toggle('hidden',!expenseLink);
+    linked.textContent=expenseLink?'Vinculado à etapa: '+(stop?.title||stopForExpense(existing||{})?.title||expenseLink.stopTitle):'';
+    $('#expense-dialog').showModal();
+  }
+  function openBudget(){
+    for(const c of EXPENSE_CURRENCIES)$('#budget-field-'+c.toLowerCase()).value=getBudget(c)?getBudget(c)/100:'';
+    $('#budget-dialog').showModal();
   }
   function mapURL(address){return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}&dir_action=navigate`;}
   function routeURL(addresses,mode='walking'){
@@ -334,7 +390,7 @@
   function toast(message){
     const el=$('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3200);
   }
-  function changeDate(date){if(!DATE_LIST.includes(date))return;selectedDate=date;localStorage.setItem(SELECTED_KEY,date);renderDates();renderAgenda();if(currentTab==='mapa')renderMap();}
+  function changeDate(date){if(!DATE_LIST.includes(date))return;selectedDate=date;localStorage.setItem(SELECTED_KEY,date);renderDates();renderAgenda();if(currentTab==='mapa')renderMap();if(currentTab==='gastos')renderExpenses();}
   function setTab(tab){
     if(!['agenda','mapa','gastos','ajustes'].includes(tab))return;
     currentTab=tab;$$('.tab').forEach(el=>{el.classList.toggle('active',el.dataset.tab===tab);el.setAttribute('aria-selected',String(el.dataset.tab===tab));});
@@ -362,6 +418,7 @@
     if(action==='navigate'){if(stop.address)window.open(mapURL(stop.address),'_blank','noopener,noreferrer');return;}
     if(action==='edit'){editItem(stop);return;}
     if(action==='move'){editItem(stop,true);return;}
+    if(action==='expense'){openExpense(null,stop);return;}
     if(action==='done')stop.done=!stop.done;
     else if(action==='delete'){
       if(!confirm(`Excluir “${stop.title}” deste dia?`))return;
@@ -384,9 +441,6 @@
       data=incoming;sortAllDays();save();renderDates();renderAgenda();renderExpenses();renderMapLinks();toast('Backup importado com sucesso.');
     }catch(e){toast('Falha ao importar. Verifique o arquivo.');}
     $('#input-import').value='';
-  }
-  function renderExpenseDateOptions(){
-    $('#expense-date').innerHTML=DATE_LIST.map(x=>`<option value="${x}" ${x===selectedDate?'selected':''}>${escapeHTML(prettyDate(x,{weekday:'short',day:'numeric',month:'short'}))}</option>`).join('');
   }
   function initEvents(){
     $('#date-strip').addEventListener('click',e=>{const btn=e.target.closest('[data-date]');if(btn)changeDate(btn.dataset.date);});
@@ -423,17 +477,36 @@
       if(currentTab==='mapa')renderMapLinks();
       toast(moved?'Etapa transferida e ordenada pelo horário.':'Etapa salva em ordem cronológica.');
     });
-    $('#btn-add-expense').addEventListener('click',()=>{renderExpenseDateOptions();$('#expense-title').value='';$('#expense-amount').value='';$('#expense-dialog').showModal();});
+    $('#expense-category').innerHTML=categoryOptions();
+    $('#expense-filter-category').innerHTML='<option value="all">Todas</option>'+categoryOptions();
+    $('#btn-add-expense').addEventListener('click',()=>openExpense());
+    $('#btn-budget').addEventListener('click',openBudget);
+    ['#expense-filter-date','#expense-filter-category','#expense-filter-currency'].forEach(sel=>$(sel).addEventListener('change',renderExpenses));
+    $('#budget-form').addEventListener('submit',e=>{
+      e.preventDefault();const budgets={};
+      for(const c of EXPENSE_CURRENCIES){const field=$('#budget-field-'+c.toLowerCase());if(!field.checkValidity()){field.reportValidity();return;}const cents=amountCents(field.value);if(cents)budgets[c]=cents/100;}
+      data.budgets=budgets;save();$('#budget-dialog').close();renderExpenses();toast('Orçamento salvo.');
+    });
     $('#expense-form').addEventListener('submit',e=>{
-      e.preventDefault();const amount=Number($('#expense-amount').value);
-      if(!(amount>0)){toast('Informe um valor positivo.');return;}
-      data.expenses.push({id:id(),date:$('#expense-date').value,currency:$('#expense-currency').value,amount,title:$('#expense-title').value.trim()});
-      save();$('#expense-dialog').close();renderExpenses();toast('Gasto registrado.');
+      e.preventDefault();
+      const title=$('#expense-title').value.trim(),date=$('#expense-date').value,currencyCode=$('#expense-currency').value,amount=amountCents($('#expense-amount').value)/100;
+      const category=$('#expense-category').value,payment=$('#expense-payment').value;
+      if(!title||!date||!EXPENSE_CURRENCIES.includes(currencyCode)||!amount||!Object.hasOwn(EXPENSE_CATEGORIES,category)){toast('Preencha descrição, data, moeda, categoria e valor positivo.');return;}
+      const values={title,date,currency:currencyCode,amount,category,payment,...(expenseLink||{})};
+      const editing=!!editingExpenseId;
+      if(editing){
+        const idx=data.expenses.findIndex(x=>x.id===editingExpenseId);
+        if(idx<0){toast('Gasto não encontrado.');return;}
+        data.expenses[idx]={...data.expenses[idx],...values};
+      }else data.expenses.push({id:id(),...values});
+      save();$('#expense-dialog').close();renderExpenses();renderAgenda();toast(editing?'Gasto atualizado.':'Gasto registrado.');
     });
     $('#expenses-list').addEventListener('click',e=>{
+      const edit=e.target.closest('[data-expense-edit]');
+      if(edit){const existing=data.expenses.find(x=>x.id===edit.dataset.expenseEdit);if(existing)openExpense(existing);return;}
       const btn=e.target.closest('[data-expense-delete]');if(!btn)return;
       if(!confirm('Excluir esse gasto?'))return;
-      data.expenses=data.expenses.filter(x=>x.id!==btn.dataset.expenseDelete);save();renderExpenses();
+      data.expenses=data.expenses.filter(x=>x.id!==btn.dataset.expenseDelete);save();renderExpenses();renderAgenda();toast('Gasto excluído.');
     });
     $$('[data-close]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.close).close()));
     $('#btn-check-update').addEventListener('click',async()=>{
@@ -445,7 +518,7 @@
     $('#btn-export').addEventListener('click',exportBackup);
     $('#input-import').addEventListener('change',e=>importBackup(e.target.files[0]));
     $('#btn-favorites').addEventListener('click',()=>window.open(FAVORITES,'_blank','noopener,noreferrer'));
-    $('#btn-reset').addEventListener('click',()=>{if(!confirm('Apagar todas as edições e gastos deste aparelho? Esta ação não pode ser desfeita.'))return;data=publishedBaseline&&publishedValid(publishedBaseline)?{...initialData(),days:cloneValue(publishedBaseline.days),baseRevision:publishedBaseline.revision}:initialData();sortAllDays();save();changeDate(DATE_LIST[0]);renderExpenses();toast('Roteiro publicado restaurado.');});
+    $('#btn-reset').addEventListener('click',()=>{if(!confirm('Apagar todas as edições, gastos e orçamento deste aparelho? Esta ação não pode ser desfeita.'))return;data=publishedBaseline&&publishedValid(publishedBaseline)?{...initialData(),days:cloneValue(publishedBaseline.days),baseRevision:publishedBaseline.revision}:initialData();sortAllDays();save();changeDate(DATE_LIST[0]);renderExpenses();toast('Roteiro publicado restaurado.');});
     window.addEventListener('storage',e=>{if(e.key===DATA_KEY){data=load();renderDates();renderAgenda();renderExpenses();}});
   }
 
