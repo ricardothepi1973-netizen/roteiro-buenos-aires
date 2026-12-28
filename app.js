@@ -61,7 +61,7 @@
   let map = null, mapMarkers = null, mapLine = null, mapRequest=0;
   let toastTimer=null;
 
-  function load(){
+  function load(fallback=true){
     try {
       const found = JSON.parse(localStorage.getItem(DATA_KEY));
       if(isValid(found)){
@@ -69,7 +69,7 @@
         return found;
       }
     } catch(e) { console.warn('Não foi possível ler dados anteriores',e); }
-    return initialData();
+    return fallback?initialData():null;
   }
   // Atualiza o roteiro-padrão e inclui a compra condicional do dia 31, sem apagar gastos nem outros dias editados.
   function migratePlan(found){
@@ -232,17 +232,17 @@
   }
   
   async function hydrateData(){
-    const legacy=load();
+    const legacy=load(false);
     try{
       const recovered=window.BAStorage?await window.BAStorage.load():null;
       const saved=recovered?.state;
       if(saved&&isValid(saved)){
         const savedTime=Date.parse(saved.updatedAt||0)||0;
-        const legacyTime=Date.parse(legacy.updatedAt||0)||0;
-        data=savedTime>=legacyTime?saved:legacy;
-      }else data=legacy;
+        const legacyTime=Date.parse(legacy?.updatedAt||0)||0;
+        data=!legacy||savedTime>=legacyTime?saved:legacy;
+      }else data=legacy||initialData();
       publishedBaseline=publishedValid(recovered?.baseline)?recovered.baseline:null;
-    }catch(err){console.warn('Falha ao restaurar o banco; usando backup:',err);data=legacy;}
+    }catch(err){console.warn('Falha ao restaurar o banco; usando backup:',err);data=legacy||initialData();}
     sortAllDays();
     await refreshPublishedData(true);
     save();
