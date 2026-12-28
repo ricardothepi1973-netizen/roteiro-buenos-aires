@@ -306,13 +306,18 @@
     return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}${middle.length?`&waypoints=${middle.map(encodeURIComponent).join('%7C')}`:''}&travelmode=${encodeURIComponent(mode)}`;
   }
   function routesOfDay(){
-    if(selectedDate==='2026-12-30')return [
-      ['Transfer AEP → apartamento',routeURL([AEP,HOME_PM],'driving')],
-      ['Lanche leve e retorno ao apartamento',routeURL([HOME_PM,TOSTADO,HOME_PM],'walking')],
-      ['Apartamento → embarque Galileo (Dique 1)',routeURL([HOME_PM,GALILEO],'driving')],
-      ['Retorno ao apartamento após o passeio',routeURL([GALILEO,HOME_PM],'driving')]
-    ];
     const addresses=data.days[selectedDate].items.map(x=>x.address).filter(Boolean);
+    const has=address=>addresses.includes(address);
+    if(selectedDate==='2026-12-30'){
+      const links=[];
+      if(has(AEP)&&has(HOME_PM))links.push(['Aeroparque → apartamento',routeURL([AEP,HOME_PM],'driving')]);
+      if(has(TOSTADO))links.push(['Lanche no Tostado',routeURL([HOME_PM,TOSTADO,HOME_PM],'walking')]);
+      if(has(GALILEO)){
+        links.push(['Apartamento → Galileo (Dique 1)',routeURL([HOME_PM,GALILEO],'driving')]);
+        links.push(['Galileo → apartamento',routeURL([GALILEO,HOME_PM],'driving')]);
+      }
+      return links;
+    }
     return addresses.length>=2?[['Paradas do dia (a pé)',routeURL(addresses,'walking')]]:addresses.length===1?[['Local do dia',mapURL(addresses[0])]]:[];
   }
   function renderMapLinks(){
@@ -371,9 +376,9 @@
     if(file.size>2_000_000){toast('Arquivo muito grande.');return;}
     try{
       const content=await file.text();const incoming=JSON.parse(content);
-      if(!isValid(incoming)){toast('Arquivo incompatível com a versão 1.0.');return;}
+      if(!isValid(incoming)){toast('Arquivo de backup incompatível.');return;}
       if(!confirm('Importar irá SUBSTITUIR os dados atuais deste aparelho. Continuar?'))return;
-      data=incoming;save();renderDates();renderAgenda();renderExpenses();renderMapLinks();toast('Backup importado com sucesso.');
+      data=incoming;sortAllDays();save();renderDates();renderAgenda();renderExpenses();renderMapLinks();toast('Backup importado com sucesso.');
     }catch(e){toast('Falha ao importar. Verifique o arquivo.');}
     $('#input-import').value='';
   }
@@ -395,7 +400,7 @@
       e.preventDefault();
       const values={time:$('#field-time').value,title:$('#field-title').value.trim(),type:$('#field-type').value,address:$('#field-address').value.trim(),description:$('#field-description').value.trim()};
       const targetDate=$('#field-date').value;
-      if(!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(values.time)||!values.title||!DATE_LIST.includes(targetDate)){
+      if(!values.time||!values.title||!DATE_LIST.includes(targetDate)){
         toast('Preencha a data, o horário e o título.');return;
       }
       const destination=data.days[targetDate];
@@ -431,7 +436,7 @@
     $('#btn-export').addEventListener('click',exportBackup);
     $('#input-import').addEventListener('change',e=>importBackup(e.target.files[0]));
     $('#btn-favorites').addEventListener('click',()=>window.open(FAVORITES,'_blank','noopener,noreferrer'));
-    $('#btn-reset').addEventListener('click',()=>{if(!confirm('Apagar todas as edições e gastos deste aparelho? Esta ação não pode ser desfeita.'))return;data=initialData();save();changeDate(DATE_LIST[0]);renderExpenses();toast('Roteiro inicial restaurado.');});
+    $('#btn-reset').addEventListener('click',()=>{if(!confirm('Apagar todas as edições e gastos deste aparelho? Esta ação não pode ser desfeita.'))return;data=publishedBaseline&&publishedValid(publishedBaseline)?{...initialData(),days:cloneValue(publishedBaseline.days),baseRevision:publishedBaseline.revision}:initialData();sortAllDays();save();changeDate(DATE_LIST[0]);renderExpenses();toast('Roteiro publicado restaurado.');});
     window.addEventListener('storage',e=>{if(e.key===DATA_KEY){data=load();renderDates();renderAgenda();renderExpenses();}});
   }
 
@@ -491,12 +496,34 @@
     else if(located.length===1)map.setView(located[0],15);
     else{map.setView([-34.607964,-58.365307],14);fallback.classList.remove('hidden');}
   }
-  function init(){
+  async function init(){
+    await hydrateData();
     renderDates();renderAgenda();renderExpenses();initEvents();
+    if(didReceiveUpdate)toast('Roteiro atualizado. Alterações locais preservadas.');
     if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
-      navigator.serviceWorker.addEventListener('controllerchange',()=>window.location.reload());
-      window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+      let didReload=false;
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        if(!didReload){didReload=true;window.location.reload();}
+      });
+      window.addEventListener('load',()=>{
+        navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+          .then(reg=>reg.update().catch(()=>{})).catch(err=>console.warn('Atualização offline:',err));
+      });
     }
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden)persistDB();
+      else{
+        refreshPublishedData(true).then(ok=>{if(ok&&didReceiveUpdate){
+          renderDates();renderAgenda();renderExpenses();if(currentTab==='mapa')renderMap();
+          toast('Roteiro atualizado pela internet.');
+        }});
+        if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{});
+      }
+    });
+    window.addEventListener('online',()=>refreshPublishedData(false));
   }
-  init();
+  init().catch(err=>{
+    console.warn('Falha inicial da aplicação:',err);
+    renderDates();renderAgenda();renderExpenses();initEvents();
+  });
 })();
