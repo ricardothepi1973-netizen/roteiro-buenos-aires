@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 4,
+  "revision": 5,
   "updated_on": "2026-12-28",
   "description": "Roteiro oficial publicado. Atualizações entram pelo GitHub; edições locais preservadas no navegador.",
   "days": {
@@ -133,27 +133,136 @@
     "2026-12-31": {
       "date": "2026-12-31",
       "title": "Réveillon em Puerto Madero",
-      "description": "Compras pela manhã, se a loja abrir; restante do Réveillon em elaboração.",
-      "notes": "Supermercado DIA de Juana Manso 530: horário habitual a partir das 8h, mas não foi confirmada a abertura no feriado de 31/12. Programação das 9h30 provisória, verificar na véspera. Em estudo: ceia no apartamento ou jantar à la carte, com passeio pelos diques perto da meia-noite.",
+      "description": "Compras pela manhã, passeio pelos diques, almoço no Hard Rock Cafe Puerto Madero, descanso, ceia no apartamento e caminhada para celebrar a virada na região da Puente de la Mujer.",
+      "notes": "DIA de Juana Manso 530: horário especial do dia 31/12 não confirmado; verificar na véspera ou procurar alternativa próxima se fechado. Hard Rock Cafe Puerto Madero, Av. Alicia Moreau de Justo 192: https://cafe.hardrock.com/puerto-madero/ — reservas +54 9 11 3088-1959; confirmar funcionamento e disponibilidade para 12h30 no dia 31. Percurso a pé do apartamento ao restaurante: cerca de 935 m (11 min em situação normal, sem paradas); à Puente de la Mujer: cerca de 600 m (7 min). Saída às 23h para a região dos diques, escolhendo um local confortável conforme a movimentação real. Não há confirmação de festa municipal ou queima oficial de fogos. A celebração às 00h e o retorno às 00h45 estão registrados em 01/01/2027. Horários flexíveis, exceto reservas confirmadas.",
       "items": [
+        {
+          "id": "ba-20261231-002",
+          "time": "08:30",
+          "title": "Café da manhã no apartamento",
+          "description": "Café da manhã em família antes das compras.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
         {
           "id": "ba-20261231-001",
           "time": "09:30",
           "title": "Supermercado DIA — compras para a ceia (condicional)",
-          "description": "Ir somente se estiver aberto no dia 31. Horário especial de Réveillon ainda não confirmado. Comprar café da manhã, bebidas e ingredientes para a ceia; se fechar, buscar alternativa próxima.",
+          "description": "Ir somente se estiver aberto no dia 31. Confirmar horário especial. Comprar ingredientes da ceia, bebidas e itens para café da manhã; se fechar, procurar alternativa próxima.",
           "address": "Juana Manso 530, Puerto Madero, Buenos Aires, Argentina",
           "type": "shop",
           "done": false
+        },
+        {
+          "id": "ba-20261231-003",
+          "time": "10:30",
+          "title": "Guardar as compras no apartamento",
+          "description": "Organizar e refrigerar os alimentos antes de sair.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20261231-004",
+          "time": "11:00",
+          "title": "Passeio a pé pelos diques de Puerto Madero",
+          "description": "Caminhada tranquila pela região, sem compromisso de horário rígido; seguir para o almoço.",
+          "address": "Diques de Puerto Madero, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20261231-005",
+          "time": "12:30",
+          "title": "Almoço — Hard Rock Cafe Puerto Madero",
+          "description": "Confirmar abertura no dia 31 e reservar para três pessoas. Telefone de reservas: +54 9 11 3088-1959. Do apartamento são cerca de 935 m a pé (11 min em condições habituais).",
+          "address": "Av. Alicia Moreau de Justo 192, Puerto Madero, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20261231-006",
+          "time": "14:00",
+          "title": "Visita à Rock Shop",
+          "description": "Conhecer os produtos e lembranças da unidade após o almoço; horário flexível.",
+          "address": "Av. Alicia Moreau de Justo 192, Puerto Madero, Buenos Aires, Argentina",
+          "type": "shop",
+          "done": false
+        },
+        {
+          "id": "ba-20261231-007",
+          "time": "14:30",
+          "title": "Retorno ao apartamento",
+          "description": "Caminhada de volta à hospedagem.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20261231-008",
+          "time": "15:00",
+          "title": "Descanso e tarde livre",
+          "description": "Tempo livre para repousar e aproveitar a hospedagem.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "rest",
+          "done": false
+        },
+        {
+          "id": "ba-20261231-009",
+          "time": "18:00",
+          "title": "Preparação da ceia",
+          "description": "Organizar a ceia de Réveillon em família no apartamento.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20261231-010",
+          "time": "20:30",
+          "title": "Ceia de Réveillon em família",
+          "description": "Jantar no apartamento, sem necessidade de reserva em restaurante.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20261231-011",
+          "time": "23:00",
+          "title": "Saída para comemorar a virada nos diques",
+          "description": "Caminhar até a região da Puente de la Mujer (cerca de 600 m; 7 min em situação normal). Escolher local conforme a movimentação e condições da noite. Não depender de show oficial ou fogos, não confirmados.",
+          "address": "Puente de la Mujer, Dique 3, Puerto Madero, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
         }
       ],
-      "fixed": false
+      "fixed": true
     },
     "2027-01-01": {
       "date": "2027-01-01",
       "title": "Mudança para Palermo Soho",
-      "description": "Check-out de Puerto Madero, transfer e instalação na Gorriti 4762.",
-      "notes": "Confirmar horários de check-out e check-in antes de fixar a programação.",
-      "items": [],
+      "description": "Virada e retorno na madrugada; check-out de Puerto Madero, transfer e instalação na Gorriti 4762.",
+      "notes": "A virada e o retorno ao apartamento pertencem à madrugada de 01/01, como continuação da programação de 31/12. Confirmar horários de check-out e check-in antes de fixar o restante do dia.",
+      "items": [
+        {
+          "id": "ba-20270101-001",
+          "time": "00:00",
+          "title": "Feliz 2027! — Virada em Puerto Madero",
+          "description": "Comemoração da chegada de 2027 em família na região da Puente de la Mujer, conforme as condições de acesso e movimentação.",
+          "address": "Puente de la Mujer, Dique 3, Puerto Madero, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-002",
+          "time": "00:45",
+          "title": "Retorno ao apartamento — horário flexível",
+          "description": "Caminhar de volta quando desejarem. Descansar antes da mudança para Palermo.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        }
+      ],
       "fixed": false
     },
     "2027-01-02": {
