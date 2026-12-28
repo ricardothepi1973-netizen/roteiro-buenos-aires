@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoQmspX1K7H6w=" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="./storage.js" defer></script>
   <script src="./app.js" defer></script>
   <title>Buenos Aires — Roteiro da Família</title>
 </head>
@@ -49,7 +50,7 @@
         <div class="timeline-head"><h3>Passo a passo</h3><span id="item-count" class="muted sm"></span></div>
         <div id="items-list" class="timeline"></div>
         <div class="notes-card"><div class="section-heading mini"><h3>Observações do dia</h3><span class="muted sm">Salvo automaticamente</span></div><textarea id="day-notes" rows="3" placeholder="O que lembrar? Planos alternativos, detalhes do check-in, compras..."></textarea></div>
-        <div class="hint-card"><span>✦</span><div><strong>Roteiro flexível</strong><p>Os horários são referências. Use “Concluído” e “Editar” conforme o dia acontecer; alterações ficam neste aparelho.</p></div></div>
+        <div class="hint-card"><span>✦</span><div><strong>Roteiro flexível</strong><p>Os horários são referências. Use “Concluído” e “Editar”, ou “Mover data” para transferir etapas. As alterações ficam neste aparelho.</p></div></div>
       </section>
       <section id="page-mapa" class="page">
         <div class="section-heading"><div><div class="eyebrow dark">GEOGRAFIA DO DIA</div><h2>Mapa e navegação</h2></div></div>
@@ -69,11 +70,11 @@
         <div class="section-heading"><div><div class="eyebrow dark">VIAGEM</div><h2>Informações e dados</h2></div></div>
         <div class="setting-card"><h3>🏠 Hospedagens</h3><div class="setting-row"><span>30/12–01/01</span><strong>Juana Manso 590, Puerto Madero</strong></div><div class="setting-row"><span>01/01–08/01</span><strong>Gorriti 4762, Palermo Soho</strong></div></div>
         <div class="setting-card"><h3>✈️ Voos de ida</h3><div class="setting-row"><span>G3 1753</span><strong>Teresina → Brasília</strong></div><div class="setting-row"><span>G3 7708</span><strong>Brasília → Aeroparque · 13h00</strong></div></div>
-        <div class="setting-card"><h3>☁️ Backup e transferência</h3><p class="muted">Os dados são armazenados somente no navegador deste aparelho. Para transferi-los a outro celular, exporte um arquivo JSON e importe no outro.</p><div class="setting-buttons"><button id="btn-export" class="btn btn-primary">↓ Exportar backup</button><label class="btn btn-outline file-label" for="input-import">↑ Importar backup</label><input type="file" id="input-import" accept="application/json,.json" hidden></div><p class="tiny-muted">Importar substitui a agenda e as despesas atualmente salvas neste aparelho. Guarde o backup em local seguro.</p></div>
+        <div class="setting-card"><h3>☁️ Backup e transferência</h3><p class="muted">As edições e despesas são salvas em um banco IndexedDB neste aparelho, com cópia de segurança no navegador. O roteiro-padrão publicado é atualizado online. Para levar edições locais a outro celular, exporte um arquivo JSON e importe no outro.</p><div class="setting-buttons"><button id="btn-export" class="btn btn-primary">↓ Exportar backup</button><label class="btn btn-outline file-label" for="input-import">↑ Importar backup</label><input type="file" id="input-import" accept="application/json,.json" hidden></div><p class="tiny-muted">Importar substitui a agenda e as despesas atualmente salvas neste aparelho. Guarde o backup em local seguro.</p></div>
         <div class="setting-card"><h3>🗺️ Mapa do Google</h3><p class="muted">Navegar e abrir rotas utiliza os links gratuitos do Google Maps. O mapa interativo nesta versão utiliza dados do OpenStreetMap, não a Google Maps JavaScript API.</p><button id="btn-favorites" class="btn btn-outline">↗ Minha lista salva no Google Maps</button></div>
-        <div class="setting-card"><h3>📱 Instalação no Android</h3><p class="muted">Após publicar o aplicativo em um endereço HTTPS, abra-o no Chrome, toque em ⋮ e escolha “Adicionar à tela inicial” → “Instalar aplicativo” (o texto pode variar).</p></div>
+        <div class="setting-card"><h3>📱 Instalação no Android</h3><p class="muted">A versão publicada carrega automaticamente novas revisões do roteiro online e preserva edições feitas neste aparelho. Para instalar no Chrome, abra ⋮ → “Instalar aplicativo” (o texto pode variar).</p></div>
         <div class="setting-card danger-card"><h3>Restaurar programação inicial</h3><p class="muted">Apaga as edições feitas neste aparelho e carrega novamente o roteiro original.</p><button id="btn-reset" class="btn btn-danger">Restaurar dados iniciais</button></div>
-        <div class="build-version">Buenos Aires • versão 1.2 · 27/12/2026</div>
+        <div class="build-version">Buenos Aires • versão 2.0 · 28/12/2026</div>
       </section>
     </main>
     <footer class="footer">Feito para acompanhar o ritmo da viagem. <span>¡Buen viaje! ✦</span></footer>
@@ -81,7 +82,7 @@
   <dialog id="item-dialog" class="edit-dialog">
     <form method="dialog" id="item-form">
       <div class="dialog-head"><h2 id="item-dialog-title">Adicionar parada</h2><button class="icon-button" type="button" data-close="item-dialog" aria-label="Fechar">✕</button></div>
-      <div class="form-grid"><label>Horário <input id="field-time" type="time" required></label><label>Tipo<select id="field-type"><option value="flight">✈️ Voo</option><option value="transport">🚕 Transporte</option><option value="home">🏠 Hospedagem</option><option value="food">🍽️ Alimentação</option><option value="shop">🛒 Compras</option><option value="visit">📍 Passeio</option><option value="rest">☕ Descanso</option><option value="other">📌 Outro</option></select></label></div>
+      <div class="form-grid"><label>Data <select id="field-date" required></select></label><label>Horário <input id="field-time" type="time" required></label><label>Tipo<select id="field-type"><option value="flight">✈️ Voo</option><option value="transport">🚕 Transporte</option><option value="home">🏠 Hospedagem</option><option value="food">🍽️ Alimentação</option><option value="shop">🛒 Compras</option><option value="visit">📍 Passeio</option><option value="rest">☕ Descanso</option><option value="other">📌 Outro</option></select></label></div>
       <label>Título <input id="field-title" type="text" maxlength="110" required placeholder="Ex.: Café e medialunas"></label>
       <label>Endereço (opcional) <input id="field-address" type="text" maxlength="220" placeholder="Ex.: Gorriti 4762, Buenos Aires, Argentina"></label>
       <label>Detalhes <textarea id="field-description" rows="3" maxlength="600" placeholder="Observações, reservas, horários, alternativas..."></textarea></label>
