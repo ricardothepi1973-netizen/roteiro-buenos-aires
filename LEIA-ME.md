@@ -1,3 +1,5 @@
+> **DOCUMENTAÇÃO DA VERSÃO 1.0 (ARQUIVO HISTÓRICO).** Para o aplicativo atual, consulte [README.md](./README.md). Os roteiros passaram a vir de `roteiro.json` e as alterações locais usam IndexedDB; o dia 30 inclui Galileo e o supermercado foi transferido para 31/12 (se aberto).
+
 # Buenos Aires — Roteiro da Família (PWA v1.0)
 
 Aplicativo web instalável no Android, com agenda editável de **30/12/2026 a 08/01/2027**.
