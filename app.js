@@ -259,9 +259,9 @@
         ${s.address?`<button class="small-action" data-action="navigate" data-id="${escapeHTML(s.id)}">↗ Navegar</button>`:''}
         ${selectedDate==='2026-12-30'&&s.title.includes('Galileo')?`<a class="small-action" href="${escapeHTML(GALILEO_BOOKING)}" target="_blank" rel="noopener noreferrer">↗ Galileo</a>`:''}
         <button class="small-action" data-action="edit" data-id="${escapeHTML(s.id)}">✎ Editar</button>
+        <button class="small-action" data-action="move" data-id="${escapeHTML(s.id)}">⇄ Mover data</button>
         <span class="tool-spacer"></span>
-        <button class="small-action" data-action="moveup" data-id="${escapeHTML(s.id)}" title="Subir na lista" aria-label="Subir na lista" ${i===0?'disabled':''}>↑</button>
-        <button class="small-action" data-action="movedown" data-id="${escapeHTML(s.id)}" title="Descer na lista" aria-label="Descer na lista" ${i===data.days[selectedDate].items.length-1?'disabled':''}>↓</button>
+        <span class="tiny-muted">Ordem por horário</span>
         <button class="small-action danger" data-action="delete" data-id="${escapeHTML(s.id)}" aria-label="Excluir parada">✕</button>
       </div></article>`;
   }
@@ -277,6 +277,7 @@
   function baseForDate(date){return date<'2027-01-01'?HOME_PM:HOME_SOHO;}
   function renderAgenda(){
     const day=data.days[selectedDate];
+    sortDayItems(day);
     $('#date-label').textContent=prettyDate(selectedDate,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
     $('#day-title').textContent=day.title;
     $('#day-description').textContent=day.description;
@@ -287,7 +288,7 @@
     $('#items-list').innerHTML=day.items.length?day.items.map(stopHTML).join(''):'<div class="empty-block">Ainda não há horários definidos para este dia.<br>Toque em <strong>Adicionar parada</strong> para começar.</div>';
     $('#day-notes').value=day.notes||'';
   }
-  function renderExpenses(){
+    function renderExpenses(){
     const sums={BRL:0,ARS:0};
     for(const x of data.expenses){if(sums[x.currency]!==undefined)sums[x.currency]+=Number(x.amount)||0;}
     $('#total-brl').textContent=currency(sums.BRL,'BRL');
@@ -332,31 +333,35 @@
     $$('.page').forEach(el=>el.classList.toggle('active',el.id===`page-${tab}`));
     if(tab==='mapa')renderMap();if(tab==='gastos')renderExpenses();
   }
-  function editItem(stop=null){
+  function editItem(stop=null,moveOnly=false){
     editingId=stop?.id||null;
-    $('#item-dialog-title').textContent=stop?'Editar parada':'Nova parada';
+    editingSourceDate=selectedDate;
+    $('#item-dialog-title').textContent=stop?(moveOnly?'Mover etapa para outra data':'Editar etapa'):'Nova etapa';
+    $('#field-date').innerHTML=DATE_LIST.map(x=>`<option value="${x}">${escapeHTML(prettyDate(x,{weekday:'short',day:'numeric',month:'short'}))}</option>`).join('');
+    $('#field-date').value=selectedDate;
     $('#field-time').value=stop?.time||'12:00';
     $('#field-title').value=stop?.title||'';
     $('#field-description').value=stop?.description||'';
     $('#field-address').value=stop?.address||'';
     $('#field-type').value=stop?.type||'visit';
     $('#item-dialog').showModal();
+    if(moveOnly)$('#field-date').focus();
   }
   function handleItemAction(action,stopId){
-    const day=data.days[selectedDate], index=day.items.findIndex(x=>x.id===stopId);if(index<0)return;
+    const day=data.days[selectedDate],index=day.items.findIndex(x=>x.id===stopId);
+    if(index<0)return;
     const stop=day.items[index];
     if(action==='navigate'){if(stop.address)window.open(mapURL(stop.address),'_blank','noopener,noreferrer');return;}
     if(action==='edit'){editItem(stop);return;}
+    if(action==='move'){editItem(stop,true);return;}
     if(action==='done')stop.done=!stop.done;
-    if(action==='delete'){
+    else if(action==='delete'){
       if(!confirm(`Excluir “${stop.title}” deste dia?`))return;
       day.items.splice(index,1);
-    }
-    if(action==='moveup'&&index>0){[day.items[index-1],day.items[index]]=[day.items[index],day.items[index-1]];}
-    if(action==='movedown'&&index<day.items.length-1){[day.items[index+1],day.items[index]]=[day.items[index],day.items[index+1]];}
+    }else return;
     save();renderAgenda();
   }
-  function exportBackup(){
+    function exportBackup(){
     const content=JSON.stringify(data,null,2);
     const url=URL.createObjectURL(new Blob([content],{type:'application/json'}));
     const a=document.createElement('a');a.href=url;a.download=`buenos-aires-roteiro-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup exportado. Guarde o arquivo!');
@@ -389,11 +394,26 @@
     $('#item-form').addEventListener('submit',e=>{
       e.preventDefault();
       const values={time:$('#field-time').value,title:$('#field-title').value.trim(),type:$('#field-type').value,address:$('#field-address').value.trim(),description:$('#field-description').value.trim()};
-      if(!values.time||!values.title){toast('Informe horário e título.');return;}
-      const day=data.days[selectedDate];
-      if(editingId){const stop=day.items.find(x=>x.id===editingId);if(stop)Object.assign(stop,values);}
-      else{day.items.push({...values,id:id(),done:false});day.items.sort((a,b)=>a.time.localeCompare(b.time));}
-      save();$('#item-dialog').close();renderAgenda();toast('Parada salva.');
+      const targetDate=$('#field-date').value;
+      if(!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(values.time)||!values.title||!DATE_LIST.includes(targetDate)){
+        toast('Preencha a data, o horário e o título.');return;
+      }
+      const destination=data.days[targetDate];
+      let moved=false;
+      if(editingId){
+        const source=data.days[editingSourceDate||selectedDate];
+        const idx=source.items.findIndex(x=>x.id===editingId);
+        if(idx<0){toast('Etapa não encontrada para edição.');return;}
+        const original=source.items.splice(idx,1)[0];
+        destination.items.push({...original,...values});
+        sortDayItems(source);
+        moved=targetDate!==(editingSourceDate||selectedDate);
+      }else destination.items.push({...values,id:id(),done:false});
+      sortDayItems(destination);
+      save();$('#item-dialog').close();
+      if(moved)changeDate(targetDate);else renderAgenda();
+      if(currentTab==='mapa')renderMapLinks();
+      toast(moved?'Etapa transferida e ordenada pelo horário.':'Etapa salva em ordem cronológica.');
     });
     $('#btn-add-expense').addEventListener('click',()=>{renderExpenseDateOptions();$('#expense-title').value='';$('#expense-amount').value='';$('#expense-dialog').showModal();});
     $('#expense-form').addEventListener('submit',e=>{
