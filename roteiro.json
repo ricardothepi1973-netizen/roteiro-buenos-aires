@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "revision": 4,
+  "updated_on": "2026-12-28",
+  "description": "Roteiro oficial publicado. Atualizações entram pelo GitHub; edições locais preservadas no navegador.",
+  "days": {
+    "2026-12-30": {
+      "date": "2026-12-30",
+      "title": "Chegada a Buenos Aires + Galileo River Dinner",
+      "description": "Check-in, lanche leve opcional e passeio de barco Galileo com jantar de três etapas e tango.",
+      "notes": "GALILEO — Produto RDT de 30/12/2026: https://experienciagalileo.com/tienda?producto=RDT&fecha=2026-12-30&lang=pt. Abertura 18h; navegação divulgada das 19h às 21h. Apresentar-se às 17h45 no Dique 1, em frente ao Madero Tango (Alicia Moreau de Justo e Brasil), com documento e voucher. O jantar é a bordo: por isso o lanche da tarde deve ser leve. Sugestão provisória: Tostado Café Club (Olga Cossettini 1152); alternativa OL’DAYS (Olga Cossettini 1182). Sem supermercado no dia 30. Confirmar contratação e demais detalhes no voucher; o show de tango acontece após o desembarque, horário específico não confirmado.",
+      "items": [
+        {
+          "id": "ba-20261230-001",
+          "time": "05:20",
+          "title": "GOL G3 1753 — Teresina → Brasília",
+          "description": "Partida programada. Conferir portão e informações da companhia aérea.",
+          "address": "",
+          "type": "flight",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-002",
+          "time": "07:30",
+          "title": "Conexão e café reforçado em Brasília",
+          "description": "Dar prioridade aos procedimentos internacionais e ao embarque. Café se houver tempo.",
+          "address": "",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-003",
+          "time": "09:20",
+          "title": "GOL G3 7708 — Brasília → Buenos Aires",
+          "description": "Partida internacional programada; horário local igual ao de Teresina.",
+          "address": "",
+          "type": "flight",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-004",
+          "time": "13:00",
+          "title": "Pouso previsto no Aeroparque",
+          "description": "Imigração e retirada das duas malas despachadas. A saída do aeroporto pode demorar 45–90 minutos.",
+          "address": "Aeroparque Jorge Newbery, Buenos Aires, Argentina",
+          "type": "flight",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-005",
+          "time": "14:30",
+          "title": "Transfer até Puerto Madero",
+          "description": "Táxi oficial ou transporte por aplicativo; confirmar espaço para as malas. Tempo de deslocamento variável.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-006",
+          "time": "15:15",
+          "title": "Check-in — Juana Manso 590",
+          "description": "Entrada permitida desde as 15h; chegada prevista. Acomodação breve antes do lanche.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-007",
+          "time": "15:45",
+          "title": "Lanche leve — Tostado Café Club (sugestão)",
+          "description": "Substitui o almoço no Dandy: sanduíche leve, salada ou tostado, deixando apetite para o jantar no barco. Alternativa: OL’DAYS, Olga Cossettini 1182. Local ainda pode ser alterado.",
+          "address": "Olga Cossettini 1152, Puerto Madero, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-008",
+          "time": "16:30",
+          "title": "Voltar ao apartamento e descansar",
+          "description": "Pausa para descanso e preparação; levar voucher e documento ao sair para o embarque.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "rest",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-009",
+          "time": "17:10",
+          "title": "Sair para o embarque no Dique 1",
+          "description": "Preferência por carro/app até a região do Madero Tango. Margem para trânsito e orientação até o cais.",
+          "address": "Av. Alicia Moreau de Justo 2150, Dique 1, Puerto Madero, Buenos Aires, Argentina",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-010",
+          "time": "17:45",
+          "title": "Apresentação para embarque — Galileo",
+          "description": "Dique 1, em frente ao Madero Tango, próximo à Alicia Moreau de Justo com Brasil. Abertura do operador 18h; conferir instruções no voucher.",
+          "address": "Av. Alicia Moreau de Justo 2150, Dique 1, Puerto Madero, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-011",
+          "time": "19:00",
+          "title": "Galileo River Dinner — navegação e jantar",
+          "description": "Navegação divulgada das 19h às 21h. Jantar de três etapas, bebidas e serviços conforme pacote adquirido. Condições do clima e do rio podem afetar horários.",
+          "address": "Av. Alicia Moreau de Justo 2150, Dique 1, Puerto Madero, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-012",
+          "time": "21:15",
+          "title": "Show de tango após o barco (conforme ingresso)",
+          "description": "River Dinner + Tango informa apresentação no Madero Tango depois do desembarque. 21h15 é apenas uma referência para ordenar a agenda, não horário oficial.",
+          "address": "Av. Alicia Moreau de Justo 2150, Dique 1, Puerto Madero, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20261230-013",
+          "time": "23:00",
+          "title": "Retorno ao apartamento — horário flexível",
+          "description": "Retornar depois do encerramento das atividades previstas no ingresso; 23h é apenas referência.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        }
+      ],
+      "fixed": true
+    },
+    "2026-12-31": {
+      "date": "2026-12-31",
+      "title": "Réveillon em Puerto Madero",
+      "description": "Compras pela manhã, se a loja abrir; restante do Réveillon em elaboração.",
+      "notes": "Supermercado DIA de Juana Manso 530: horário habitual a partir das 8h, mas não foi confirmada a abertura no feriado de 31/12. Programação das 9h30 provisória, verificar na véspera. Em estudo: ceia no apartamento ou jantar à la carte, com passeio pelos diques perto da meia-noite.",
+      "items": [
+        {
+          "id": "ba-20261231-001",
+          "time": "09:30",
+          "title": "Supermercado DIA — compras para a ceia (condicional)",
+          "description": "Ir somente se estiver aberto no dia 31. Horário especial de Réveillon ainda não confirmado. Comprar café da manhã, bebidas e ingredientes para a ceia; se fechar, buscar alternativa próxima.",
+          "address": "Juana Manso 530, Puerto Madero, Buenos Aires, Argentina",
+          "type": "shop",
+          "done": false
+        }
+      ],
+      "fixed": false
+    },
+    "2027-01-01": {
+      "date": "2027-01-01",
+      "title": "Mudança para Palermo Soho",
+      "description": "Check-out de Puerto Madero, transfer e instalação na Gorriti 4762.",
+      "notes": "Confirmar horários de check-out e check-in antes de fixar a programação.",
+      "items": [],
+      "fixed": false
+    },
+    "2027-01-02": {
+      "date": "2027-01-02",
+      "title": "Palermo Soho",
+      "description": "Bairro, cafés e passeios nas proximidades da segunda hospedagem.",
+      "notes": "Programação ainda não revisada.",
+      "items": [],
+      "fixed": false
+    },
+    "2027-01-03": {
+      "date": "2027-01-03",
+      "title": "San Telmo e Centro Histórico",
+      "description": "Sugestão: Feira de San Telmo e arredores.",
+      "notes": "Programação ainda não revisada.",
+      "items": [],
+      "fixed": false
+    },
+    "2027-01-04": {
+      "date": "2027-01-04",
+      "title": "Centro e Teatro Colón",
+      "description": "Sugestão: Obelisco, Teatro Colón e Avenida Corrientes.",
+      "notes": "Programação ainda não revisada.",
+      "items": [],
+      "fixed": false
+    },
+    "2027-01-05": {
+      "date": "2027-01-05",
+      "title": "Recoleta",
+      "description": "Sugestão: pontos culturais e El Ateneo Grand Splendid.",
+      "notes": "Programação ainda não revisada.",
+      "items": [],
+      "fixed": false
+    },
+    "2027-01-06": {
+      "date": "2027-01-06",
+      "title": "Tigre e Delta",
+      "description": "Sugestão inicial de bate-volta, ainda não decidida.",
+      "notes": "Programação ainda não revisada.",
+      "items": [],
+      "fixed": false
+    },
+    "2027-01-07": {
+      "date": "2027-01-07",
+      "title": "La Boca e despedida",
+      "description": "Sugestão: Caminito e atividades de encerramento.",
+      "notes": "Programação ainda não revisada.",
+      "items": [],
+      "fixed": false
+    },
+    "2027-01-08": {
+      "date": "2027-01-08",
+      "title": "Volta ao Brasil",
+      "description": "Deixar o apartamento e seguir para o Aeroparque com folga.",
+      "notes": "Chegada a Teresina prevista para 00h45 do dia 09/01/2027.",
+      "items": [
+        {
+          "id": "ba-20270108-001",
+          "time": "13:35",
+          "title": "Voo de retorno — saída do AEP",
+          "description": "Partida prevista do Aeroparque; confirmar número, horário e check-in diretamente na GOL.",
+          "address": "Aeroparque Jorge Newbery, Buenos Aires, Argentina",
+          "type": "flight",
+          "done": false
+        }
+      ],
+      "fixed": false
+    }
+  }
+}
