@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 5,
+  "revision": 6,
   "updated_on": "2026-12-28",
   "description": "Roteiro oficial publicado. Atualizações entram pelo GitHub; edições locais preservadas no navegador.",
   "days": {
@@ -240,9 +240,9 @@
     },
     "2027-01-01": {
       "date": "2027-01-01",
-      "title": "Mudança para Palermo Soho",
-      "description": "Virada e retorno na madrugada; check-out de Puerto Madero, transfer e instalação na Gorriti 4762.",
-      "notes": "A virada e o retorno ao apartamento pertencem à madrugada de 01/01, como continuação da programação de 31/12. Confirmar horários de check-out e check-in antes de fixar o restante do dia.",
+      "title": "Brunch em Puerto Madero + mudança para Palermo Soho",
+      "description": "Check-out às 10h e guarda das bagagens até 13h. Passeio, brunch no Ciro, retirada de bagagens, transfer e possível check-in antecipado em Palermo Soho. Fim de tarde e jantar flexíveis.",
+      "notes": "Virada e retorno na madrugada preservados. Check-out em Juana Manso 590 às 10h; guarda de bagagens autorizada até 13h. Tomar café fora, não no apartamento. Ciro Puerto Madero: abertura de Ano Novo divulgada das 11h às 00h (https://morfar.ar/restaurantes-y-bares-que-abren-el-1-de-enero/); confirmar funcionamento e eventual espera. Alternativa: OL'DAYS, Olga Cossettini 1182, se confirmar abertura. Checar com o anfitrião de Palermo se o imóvel estará liberado antes das 15h; caso não esteja, pedir autorização para deixar as malas na hospedagem, sem presumir essa possibilidade. Deslocamento de carro entre as hospedagens: aprox. 9,8 km, 22 min sem esperas ou trânsito extraordinário. Almoço em Palermo não é compromisso fixo; haverá liberdade para comer algo conforme a fome. Pani Pizza Feroz (Honduras 4999, Plaza Serrano) tem abertura divulgada para 01/01 de 13h à 01h e fica como referência para petiscos ou jantar, sem reserva confirmada.",
       "items": [
         {
           "id": "ba-20270101-001",
@@ -261,9 +261,117 @@
           "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
           "type": "home",
           "done": false
+        },
+        {
+          "id": "ba-20270101-003",
+          "time": "09:00",
+          "title": "Acordar e organizar as malas — horário flexível",
+          "description": "Sem café da manhã no apartamento. Organizar tudo com calma e concluir antes do check-out às 10h.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-004",
+          "time": "10:00",
+          "title": "Check-out e guarda das bagagens",
+          "description": "Check-out às 10h. A hospedagem autorizou manter as bagagens até 13h.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-005",
+          "time": "10:15",
+          "title": "Passeio pelos diques de Puerto Madero",
+          "description": "Passeio a pé antes do brunch, sem levar as malas.",
+          "address": "Diques de Puerto Madero, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-006",
+          "time": "11:00",
+          "title": "Brunch — Ciro Puerto Madero",
+          "description": "Abertura de 01/01 divulgada a partir das 11h. Café, opções doces e salgadas; escolher pratos conforme a fome. Confirmar funcionamento. Margem para retornar e retirar bagagens até 13h. Alternativa, se aberto: OL'DAYS, Olga Cossettini 1182.",
+          "address": "Pierina Dealessi 1350, Puerto Madero, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-007",
+          "time": "12:00",
+          "title": "Confirmar check-in antecipado em Palermo",
+          "description": "Verificar com o anfitrião se a entrada antecipada estará disponível; caso contrário, solicitar autorização para deixar as malas antes das 15h.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-008",
+          "time": "12:30",
+          "title": "Retirada das bagagens",
+          "description": "Voltar à primeira hospedagem e recolher as malas antes do limite das 13h.",
+          "address": "Juana Manso 590, Puerto Madero, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-009",
+          "time": "13:00",
+          "title": "Uber — Puerto Madero → Palermo Soho",
+          "description": "Solicitar carro com espaço para três viajantes e as bagagens. Aproximadamente 9,8 km e 22 minutos sem esperas ou trânsito extraordinário.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-010",
+          "time": "13:30",
+          "title": "Check-in antecipado — se confirmado",
+          "description": "Entrada antes das 15h condicionada à liberação do apartamento pelo anfitrião. Se não estiver liberado, solicitar guarda de malas e aguardar o horário de check-in.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-011",
+          "time": "15:00",
+          "title": "Descanso e organização no apartamento",
+          "description": "Instalação na hospedagem após o check-in, com tarde flexível.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "rest",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-012",
+          "time": "17:30",
+          "title": "Passeio por Palermo Soho — Plaza Armenia e Plaza Serrano",
+          "description": "Conhecer a região e as ruas próximas, adaptando o passeio ao ritmo da família.",
+          "address": "Plaza Armenia, Palermo Soho, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-013",
+          "time": "18:30",
+          "title": "Bar, petiscos ou lanche — opcional",
+          "description": "Escolher conforme a fome e os estabelecimentos abertos. Pani Pizza Feroz é uma referência com funcionamento divulgado para o feriado.",
+          "address": "Honduras 4999, Palermo Soho, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-014",
+          "time": "20:00",
+          "title": "Jantar opcional em Palermo",
+          "description": "Sem horário rígido nem reserva. Pani Pizza Feroz é uma opção para pizza, massas ou snacks; se já tiverem comido antes, adaptar ou dispensar esta parada.",
+          "address": "Honduras 4999, Palermo Soho, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
         }
       ],
-      "fixed": false
+      "fixed": true
     },
     "2027-01-02": {
       "date": "2027-01-02",
