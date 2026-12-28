@@ -54,6 +54,7 @@
   }, expenses:[]});
 
   let data = load();
+  let editingSourceDate = null;
   let selectedDate = (()=>{const saved=localStorage.getItem(SELECTED_KEY),today=new Date().toLocaleDateString('en-CA');return DATE_LIST.includes(saved)?saved:(DATE_LIST.includes(today)?today:DATE_LIST[0]);})();
   let currentTab='agenda';
   let editingId = null;
@@ -114,7 +115,136 @@
   }
 
   function isValid(obj){return !!(obj&&typeof obj==='object'&&obj.version===1&&obj.days&&DATE_LIST.every(d=>obj.days[d]&&Array.isArray(obj.days[d].items))&&Array.isArray(obj.expenses));}
-  function save(){data.updatedAt=new Date().toISOString();try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}catch(e){toast('Armazenamento indisponível; exporte seu backup.');}}
+  let publishedBaseline=null;
+  let saveTimer=null;
+  let checkInProgress=false;
+  let didReceiveUpdate=false;
+  function cloneValue(x){return JSON.parse(JSON.stringify(x));}
+  
+  function sortDayItems(day){
+    if(day&&Array.isArray(day.items))day.items.sort((a,b)=>String(a.time||'99:99').localeCompare(String(b.time||'99:99')));
+  }
+  
+  function sortAllDays(){
+    Object.values(data.days).forEach(sortDayItems);
+  }
+  
+  function sameFields(a,b){
+    return ['title','time','type','address','description'].every(k=>String(a?.[k]??'')===String(b?.[k]??''));
+  }
+  
+  function findPrev(items,needle){
+    return (items||[]).find(item=>item.id===needle.id||item.title===needle.title);
+  }
+  
+  function mergePublished(current,oldTemplate,newTemplate){
+    const merged=cloneValue(current);
+    for(const [date,newDay] of Object.entries(newTemplate.days)){
+      const oldDay=oldTemplate?.days?.[date];
+      const localDay=current.days[date];
+      if(!localDay){merged.days[date]=cloneValue(newDay);continue;}
+      if(!oldDay){merged.days[date]=cloneValue(localDay);continue;}
+      const oldStops=oldDay.items||[],localStops=localDay.items||[];
+      const consumed=new Set(),nextStops=[];
+      for(const next of (newDay.items||[])){
+        const old=findPrev(oldStops,next);
+        if(!old){nextStops.push(cloneValue(next));continue;}
+        const edited=localStops.find(item=>!consumed.has(item)&&(item.id===old.id||item.title===old.title));
+        if(!edited)continue; // Removido ou transferido pelo usuário.
+        consumed.add(edited);
+        if(sameFields(edited,old))nextStops.push({...cloneValue(next),done:!!edited.done});
+        else nextStops.push({...cloneValue(edited),id:next.id});
+      }
+      for(const local of localStops){
+        if(consumed.has(local))continue;
+        const old=findPrev(oldStops,local);
+        if(!old||!sameFields(local,old))nextStops.push(cloneValue(local));
+      }
+      const mergedDay=cloneValue(newDay);
+      mergedDay.items=nextStops;
+      for(const key of ['title','description','notes','fixed']){
+        if(localDay[key]!==undefined && localDay[key]!==oldDay[key])mergedDay[key]=localDay[key];
+      }
+      sortDayItems(mergedDay);
+      merged.days[date]=mergedDay;
+    }
+    merged.baseRevision=newTemplate.revision;
+    merged.updatedAt=new Date().toISOString();
+    return merged;
+  }
+  
+  function publishedValid(obj){
+    return !!(obj&&Number.isInteger(obj.revision)&&obj.revision>0&&obj.days&&DATE_LIST.every(d=>obj.days[d]&&Array.isArray(obj.days[d].items)));
+  }
+  
+  async function persistDB(){
+    if(window.BAStorage){
+      try{await window.BAStorage.save(cloneValue(data),publishedBaseline?cloneValue(publishedBaseline):null);}
+      catch(err){console.warn('Banco local não salvou:',err);}
+    }
+  }
+  
+  function save(){
+    sortAllDays();
+    data.updatedAt=new Date().toISOString();
+    try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}
+    catch(e){toast('Armazenamento local indisponível; exporte o backup.');}
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>persistDB(),180);
+  }
+  
+  async function refreshPublishedData(silent=false){
+    if(checkInProgress)return false;
+    checkInProgress=true;
+    const controller=new AbortController();
+    const deadline=setTimeout(()=>controller.abort(),5500);
+    try{
+      const res=await fetch('./roteiro.json',{cache:'no-store',signal:controller.signal});
+      if(!res.ok)throw Error('HTTP '+res.status);
+      const remote=await res.json();
+      if(!publishedValid(remote))throw Error('Estrutura inválida do roteiro publicado');
+      const previousRev=Number(data.baseRevision||3);
+      if(remote.revision>previousRev){
+        const previous=publishedBaseline&&publishedValid(publishedBaseline)?publishedBaseline:{revision:3,days:initialData().days};
+        data=mergePublished(data,previous,remote);
+        didReceiveUpdate=true;
+        if(!silent){
+          renderDates();renderAgenda();renderExpenses();renderMapLinks();
+          if(currentTab==='mapa')renderMap();
+          toast('Nova versão do roteiro recebida. Suas edições foram preservadas.');
+        }
+      }
+      publishedBaseline=remote;
+      save();
+      if(!silent&&!didReceiveUpdate)toast('Roteiro atualizado. Nenhuma alteração nova.');
+      return true;
+    }catch(err){
+      console.warn('Não foi possível conferir o roteiro online:',err);
+      if(!silent)toast('Sem conexão para conferir. O roteiro salvo permanece disponível.');
+      return false;
+    }finally{
+      clearTimeout(deadline);
+      checkInProgress=false;
+    }
+  }
+  
+  async function hydrateData(){
+    const legacy=load();
+    try{
+      const recovered=window.BAStorage?await window.BAStorage.load():null;
+      const saved=recovered?.state;
+      if(saved&&isValid(saved)){
+        const savedTime=Date.parse(saved.updatedAt||0)||0;
+        const legacyTime=Date.parse(legacy.updatedAt||0)||0;
+        data=savedTime>=legacyTime?saved:legacy;
+      }else data=legacy;
+      publishedBaseline=publishedValid(recovered?.baseline)?recovered.baseline:null;
+    }catch(err){console.warn('Falha ao restaurar o banco; usando backup:',err);data=legacy;}
+    sortAllDays();
+    await refreshPublishedData(true);
+    save();
+  }
+
   function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function prettyDate(date,opts){const d=new Date(`${date}T12:00:00`);return d.toLocaleDateString('pt-BR',opts||{weekday:'long',day:'numeric',month:'long'});}
   function currency(n,code){return Number(n).toLocaleString('pt-BR',{style:'currency',currency:code,maximumFractionDigits:code==='ARS'?0:2});}
