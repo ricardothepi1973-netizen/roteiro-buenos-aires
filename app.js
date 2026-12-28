@@ -194,8 +194,9 @@
   }
   
   async function refreshPublishedData(silent=false){
-    if(checkInProgress)return false;
+    if(checkInProgress)return {ok:false,changed:false};
     checkInProgress=true;
+    let changed=false;
     const controller=new AbortController();
     const deadline=setTimeout(()=>controller.abort(),5500);
     try{
@@ -208,6 +209,7 @@
         const previous=publishedBaseline&&publishedValid(publishedBaseline)?publishedBaseline:{revision:3,days:initialData().days};
         data=mergePublished(data,previous,remote);
         didReceiveUpdate=true;
+        changed=true;
         if(!silent){
           renderDates();renderAgenda();renderExpenses();renderMapLinks();
           if(currentTab==='mapa')renderMap();
@@ -216,12 +218,13 @@
       }
       publishedBaseline=remote;
       save();
-      if(!silent&&!didReceiveUpdate)toast('Roteiro atualizado. Nenhuma alteração nova.');
-      return true;
+      const stateLabel=$('#baseline-status');if(stateLabel)stateLabel.textContent=`Base publicada: revisão ${remote.revision} · Dados locais em IndexedDB · Sem sincronização entre celulares.`;
+      if(!silent&&!changed)toast('Roteiro conferido: nenhuma alteração nova.');
+      return {ok:true,changed};
     }catch(err){
       console.warn('Não foi possível conferir o roteiro online:',err);
       if(!silent)toast('Sem conexão para conferir. O roteiro salvo permanece disponível.');
-      return false;
+      return {ok:false,changed:false};
     }finally{
       clearTimeout(deadline);
       checkInProgress=false;
@@ -433,6 +436,12 @@
       data.expenses=data.expenses.filter(x=>x.id!==btn.dataset.expenseDelete);save();renderExpenses();
     });
     $$('[data-close]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.close).close()));
+    $('#btn-check-update').addEventListener('click',async()=>{
+      const btn=$('#btn-check-update');
+      btn.disabled=true;btn.textContent='Conferindo...';
+      try{await refreshPublishedData(false);}
+      finally{btn.disabled=false;btn.textContent='↻ Verificar atualizações agora';}
+    });
     $('#btn-export').addEventListener('click',exportBackup);
     $('#input-import').addEventListener('change',e=>importBackup(e.target.files[0]));
     $('#btn-favorites').addEventListener('click',()=>window.open(FAVORITES,'_blank','noopener,noreferrer'));
@@ -499,21 +508,20 @@
   async function init(){
     await hydrateData();
     renderDates();renderAgenda();renderExpenses();initEvents();
+    const status=$('#baseline-status');if(status)status.textContent=`Base publicada: revisão ${data.baseRevision||3} · Edições locais preservadas no IndexedDB.`;
     if(didReceiveUpdate)toast('Roteiro atualizado. Alterações locais preservadas.');
     if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
       let didReload=false;
       navigator.serviceWorker.addEventListener('controllerchange',()=>{
         if(!didReload){didReload=true;window.location.reload();}
       });
-      window.addEventListener('load',()=>{
-        navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
-          .then(reg=>reg.update().catch(()=>{})).catch(err=>console.warn('Atualização offline:',err));
-      });
+      navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+        .then(reg=>reg.update().catch(()=>{})).catch(err=>console.warn('Atualização offline:',err));
     }
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden)persistDB();
       else{
-        refreshPublishedData(true).then(ok=>{if(ok&&didReceiveUpdate){
+        refreshPublishedData(true).then(result=>{if(result?.changed){
           renderDates();renderAgenda();renderExpenses();if(currentTab==='mapa')renderMap();
           toast('Roteiro atualizado pela internet.');
         }});
