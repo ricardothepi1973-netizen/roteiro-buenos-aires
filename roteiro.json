@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 9,
+  "revision": 10,
   "updated_on": "2026-12-29",
   "description": "Roteiro oficial publicado. Atualizações entram pelo GitHub; edições locais preservadas no navegador.",
   "days": {
@@ -519,11 +519,129 @@
     },
     "2027-01-03": {
       "date": "2027-01-03",
-      "title": "San Telmo e Centro Histórico",
-      "description": "Sugestão: Feira de San Telmo e arredores.",
-      "notes": "Programação ainda não revisada.",
-      "items": [],
-      "fixed": false
+      "title": "San Telmo e La Boca — Caminito",
+      "description": "Feira e Mercado de San Telmo pela manhã. À tarde, Caminito e La Bombonera, com retorno a Palermo Soho.",
+      "notes": "Fazer a pé o percurso pela Calle Defensa. Usar Uber para chegar a San Telmo, ir ao Caminito e voltar a Palermo. Os horários de chegada são estimativas. O almoço e o jantar ficam à escolha do grupo. A entrada no museu do Boca é opcional.",
+      "items": [
+        {
+          "id": "ba-20270103-001",
+          "time": "08:30",
+          "title": "Café da manhã em Palermo Soho",
+          "description": "Tomar café antes de sair para San Telmo. Local a escolher.",
+          "address": "",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-002",
+          "time": "09:15",
+          "title": "Uber para San Telmo",
+          "description": "Pedir o carro para perto da esquina de Chile com Defensa. Como há feira na rua, fazer o último trecho a pé.",
+          "address": "",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-003",
+          "time": "10:00",
+          "title": "Foto com a Mafalda",
+          "description": "Encontrar o banco com as esculturas na esquina de Defensa com Chile, no início do Paseo de la Historieta.",
+          "address": "Monumento a Mafalda, Defensa y Chile, San Telmo, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-004",
+          "time": "10:15",
+          "title": "Feira de San Telmo pela Calle Defensa",
+          "description": "Seguir a pé pela Defensa em direção à Plaza Dorrego, com paradas nas barracas e para ver os artistas de rua.",
+          "address": "Defensa y Estados Unidos, San Telmo, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-005",
+          "time": "11:30",
+          "title": "Plaza Dorrego",
+          "description": "Explorar a feira de antiguidades na praça e depois voltar pela Defensa até o mercado.",
+          "address": "Plaza Dorrego, Defensa y Humberto 1º, San Telmo, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-006",
+          "time": "12:00",
+          "title": "Mercado de San Telmo",
+          "description": "Percorrer o mercado coberto e conhecer as opções de comida antes de decidir onde almoçar.",
+          "address": "Mercado de San Telmo, Defensa 963, San Telmo, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-007",
+          "time": "13:00",
+          "title": "Almoço em San Telmo",
+          "description": "Escolher entre o próprio mercado, o Bar El Federal (Carlos Calvo 599) e a parrilla La Brigada (Estados Unidos 465). Sem reserva confirmada.",
+          "address": "",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-008",
+          "time": "14:30",
+          "title": "Uber de San Telmo para La Boca",
+          "description": "Pedir o carro em uma rua acessível perto do almoço e seguir até o Caminito, na altura de Magallanes com Dr. del Valle Iberlucea.",
+          "address": "",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-009",
+          "time": "14:45",
+          "title": "Caminito e as casas coloridas de La Boca",
+          "description": "Passear pela rua-museu, ver os ateliês e fotografar as fachadas e sacadas coloridas.",
+          "address": "Caminito, Magallanes y Dr. del Valle Iberlucea, La Boca, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-010",
+          "time": "15:45",
+          "title": "La Bombonera e museu opcional",
+          "description": "Ver o estádio por fora. Se houver interesse, tempo e ingressos disponíveis, visitar o Museo de la Pasión Boquense.",
+          "address": "Museo de la Pasión Boquense, Brandsen 805, La Boca, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-011",
+          "time": "17:00",
+          "title": "Uber de volta a Palermo Soho",
+          "description": "Solicitar o carro para o apartamento a partir da última parada em La Boca.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-012",
+          "time": "18:00",
+          "title": "Descanso no apartamento",
+          "description": "Tempo livre para descansar antes do jantar.",
+          "address": "",
+          "type": "rest",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-013",
+          "time": "20:00",
+          "title": "Jantar em Palermo Soho",
+          "description": "Escolher o restaurante ou fazer um lanche perto do apartamento, conforme a disposição do grupo.",
+          "address": "",
+          "type": "food",
+          "done": false
+        }
+      ],
+      "fixed": true
     },
     "2027-01-04": {
       "date": "2027-01-04",
