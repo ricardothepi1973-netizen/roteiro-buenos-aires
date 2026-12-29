@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": 7,
-  "updated_on": "2026-12-28",
+  "revision": 8,
+  "updated_on": "2026-12-29",
   "description": "Roteiro oficial publicado. Atualizações entram pelo GitHub; edições locais preservadas no navegador.",
   "days": {
     "2026-12-30": {
@@ -375,143 +375,143 @@
     },
     "2027-01-02": {
       "date": "2027-01-02",
-      "title": "Outlets de Villa Crespo + Distrito Arcos",
-      "description": "Compras em Villa Crespo pela manhã, volta ao apartamento, almoço com reserva no Lo de Jesús e compras no Distrito Arcos à tarde.",
-      "notes": "Reserva de almoço no Lo de Jesús às 13h confirmada pelo viajante. Priorizar pontualidade: encerrar as compras às 12h20 e guardar as sacolas no apartamento antes do almoço; usar transporte por aplicativo se necessário. Horários das lojas são habituais e não especificamente confirmados para 02/01, após Ano-Novo. Café da manhã e jantar ficam em aberto. La Cabrera fica para outro dia, preferencialmente no Happy Hour (confirmar promoção e condições antes de ir). Malvón fica como opção de café ou brunch em outro dia. Distrito Arcos: https://www.distritoarcos.com/?lang=es. Horários flexíveis, exceto a reserva às 13h.",
+      "title": "Bate-volta a Colônia do Sacramento (Uruguai)",
+      "description": "Ferry e passeio a pé pelo centro histórico; saída e retorno pretendidos pela Colonia Express, condicionados à compra presencial.",
+      "notes": "Passagens ainda não adquiridas. Decisão do viajante: comprar no local apenas os bilhetes de ida e volta, sem pacote Day Tour. Horários pretendidos: 10h30 Buenos Aires → Colônia e 19h30 Colônia → Buenos Aires, sujeitos à disponibilidade e ao bilhete emitido. Almoço por conta própria. Preferir verificar e comprar no guichê enquanto ainda estiverem em Puerto Madero nos primeiros dias; se não for possível garantir ida e retorno no mesmo dia, não embarcar sem alternativa segura. Levar documento original de viagem dos três e conferir exigências migratórias, horário de check-in e cobertura do seguro para o Uruguai. Plano B: compras em Villa Crespo + Distrito Arcos. O roteiro de compras integral foi preservado na revisão 7 (commit 05666f97f1ba417950524de73cf064ae93637906) para transferir a outra data. Reserva anterior no Lo de Jesús de 02/01 às 13h precisa ser remarcada ou cancelada pelo viajante; não presumir alteração feita. La Cabrera segue para outro dia. Site da companhia: https://www.coloniaexpress.com/es/ar/ .",
       "items": [
         {
-          "id": "ba-20270102-001",
-          "time": "09:00",
-          "title": "Café da manhã — local a definir",
-          "description": "Escolher local em Palermo Soho ou adaptar conforme a disposição.",
-          "address": "",
+          "id": "ba-20270102-col-001",
+          "time": "07:30",
+          "title": "Café antes da travessia",
+          "description": "Tomar café e separar os documentos originais de viagem dos três; verificar também cobertura do seguro para Uruguai.",
+          "address": "Palermo Soho, Buenos Aires, Argentina",
           "type": "food",
           "done": false
         },
         {
-          "id": "ba-20270102-002",
-          "time": "10:15",
-          "title": "Saída do apartamento para Villa Crespo",
-          "description": "Ir a pé ou por aplicativo, conforme calor e disposição. Priorizar lojas próximas.",
-          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "id": "ba-20270102-col-002",
+          "time": "08:00",
+          "title": "Uber para o terminal da Colonia Express",
+          "description": "Terminal em Puerto Madero Sur. Sair com folga para compra presencial, check-in e migração.",
+          "address": "Av. Elvira Rawson de Dellepiane 155, Puerto Madero Sur, Buenos Aires, Argentina",
           "type": "transport",
           "done": false
         },
         {
-          "id": "ba-20270102-003",
+          "id": "ba-20270102-col-003",
+          "time": "08:30",
+          "title": "Compra presencial das passagens e check-in — condicional",
+          "description": "Comprar somente ferry ida e volta no mesmo dia para três pessoas; verificar primeiro as vagas de retorno. Preferência de ida 10h30 e volta 19h30; passagens NÃO compradas. Se possível, consultar/comprar no guichê durante a estadia prévia em Puerto Madero. Se sem disponibilidade, avaliar outro horário/companhia ou retomar o plano de compras, sem presumir reserva.",
+          "address": "Av. Elvira Rawson de Dellepiane 155, Puerto Madero Sur, Buenos Aires, Argentina",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-col-004",
           "time": "10:30",
-          "title": "Outlets da Gurruchaga",
-          "description": "Priorizar VCP (994), Prüne (875) e Penguin (836). Horários habituais de sábado: VCP a partir das 10h30; Prüne e Penguin a partir das 10h. Confirmar abertura pós-feriado.",
-          "address": "Gurruchaga 994, Villa Crespo, Buenos Aires, Argentina",
-          "type": "shop",
+          "title": "Ferry Buenos Aires → Colônia — horário pretendido",
+          "description": "Travessia estimada de 1h15; realizar somente com bilhetes emitidos e cumprir as orientações de embarque.",
+          "address": "Av. Elvira Rawson de Dellepiane 155, Puerto Madero Sur, Buenos Aires, Argentina",
+          "type": "transport",
           "done": false
         },
         {
-          "id": "ba-20270102-004",
-          "time": "11:30",
-          "title": "Outlets da Aguirre e arredores",
-          "description": "Lacoste (Aguirre 875) e demais lojas da região, conforme abertura e interesse. Controlar o horário de saída para a reserva de almoço.",
-          "address": "Aguirre 875, Villa Crespo, Buenos Aires, Argentina",
-          "type": "shop",
+          "id": "ba-20270102-col-005",
+          "time": "11:45",
+          "title": "Chegada ao Uruguai — previsão",
+          "description": "Desembarcar e seguir a pé ao bairro histórico conforme o horário real.",
+          "address": "Terminal Fluviomarítima de Colonia, Avenida Franklin D. Roosevelt, Colonia del Sacramento, Uruguay",
+          "type": "transport",
           "done": false
         },
         {
-          "id": "ba-20270102-005",
-          "time": "12:20",
-          "title": "Encerrar as compras em Villa Crespo",
-          "description": "Organizar a volta com tempo para deixar as sacolas antes do almoço.",
-          "address": "",
-          "type": "shop",
-          "done": false
-        },
-        {
-          "id": "ba-20270102-006",
-          "time": "12:30",
-          "title": "Voltar ao apartamento e guardar as compras",
-          "description": "Horário de referência para retorno. Usar Uber se necessário para chegar com folga ao restaurante.",
-          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
-          "type": "home",
-          "done": false
-        },
-        {
-          "id": "ba-20270102-007",
-          "time": "12:50",
-          "title": "Chegada ao Lo de Jesús",
-          "description": "Apresentar a reserva para três pessoas e aguardar o horário confirmado.",
-          "address": "Gurruchaga 1406, Palermo Soho, Buenos Aires, Argentina",
+          "id": "ba-20270102-col-006",
+          "time": "12:15",
+          "title": "Portón de Campo e Calle de los Suspiros",
+          "description": "Caminhar pelo acesso histórico, muralhas e ruas coloniais; aproveitar para fotografias.",
+          "address": "Portón de Campo, Barrio Histórico, Colonia del Sacramento, Uruguay",
           "type": "visit",
           "done": false
         },
         {
-          "id": "ba-20270102-008",
+          "id": "ba-20270102-col-007",
           "time": "13:00",
-          "title": "Almoço — Lo de Jesús (reserva confirmada)",
-          "description": "Reserva confirmada pelo viajante para 13h. Parrilla argentina especializada em carnes maturadas. Site de reservas: https://www.apparta.co/lo-de-jesus-y-la-malbequeria/reservas/branch?branch_id=7475",
-          "address": "Gurruchaga 1406, Palermo Soho, Buenos Aires, Argentina",
+          "title": "Almoço em Colônia — restaurante a definir",
+          "description": "Passagens avulsas não incluem almoço; escolher um restaurante no centro histórico.",
+          "address": "Barrio Histórico, Colonia del Sacramento, Uruguay",
           "type": "food",
           "done": false
         },
         {
-          "id": "ba-20270102-009",
+          "id": "ba-20270102-col-008",
           "time": "14:30",
-          "title": "Retorno ao apartamento e descanso",
-          "description": "Pausa após o almoço antes de partir para o Distrito Arcos.",
-          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
-          "type": "rest",
+          "title": "Farol, ruínas do convento e Plaza Mayor",
+          "description": "Conhecer as atrações coloniais; visitar o interior do farol somente se aberto e se desejarem.",
+          "address": "Faro de Colonia del Sacramento, Calle de San Francisco, Colonia del Sacramento, Uruguay",
+          "type": "visit",
           "done": false
         },
         {
-          "id": "ba-20270102-010",
+          "id": "ba-20270102-col-009",
+          "time": "15:30",
+          "title": "Basílica do Santíssimo Sacramento",
+          "description": "Passeio pelo entorno da igreja e praças; entrada conforme funcionamento.",
+          "address": "Basílica del Santísimo Sacramento, Colonia del Sacramento, Uruguay",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-col-010",
           "time": "16:00",
-          "title": "Saída para o Distrito Arcos",
-          "description": "A pé ou por aplicativo conforme disposição e condições do tempo.",
-          "address": "Paraguay 4979, Palermo, Buenos Aires, Argentina",
+          "title": "Orla do Rio da Prata e lojas de artesanato",
+          "description": "Caminhada e tempo livre pelo bairro histórico.",
+          "address": "Barrio Histórico, Colonia del Sacramento, Uruguay",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-col-011",
+          "time": "17:00",
+          "title": "Pausa para café ou sorvete",
+          "description": "Local a definir, sem compromisso de reserva.",
+          "address": "Barrio Histórico, Colonia del Sacramento, Uruguay",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-col-012",
+          "time": "17:30",
+          "title": "Retorno ao terminal fluvial — check-in de volta",
+          "description": "Chegar com antecedência de cerca de duas horas em relação à partida pretendida. Conferir as instruções dos bilhetes e ajustar todo o passeio ao horário efetivamente adquirido.",
+          "address": "Terminal Fluviomarítima de Colonia, Avenida Franklin D. Roosevelt, Colonia del Sacramento, Uruguay",
           "type": "transport",
           "done": false
         },
         {
-          "id": "ba-20270102-011",
-          "time": "16:15",
-          "title": "Compras — Distrito Arcos Premium Outlet",
-          "description": "Priorizar lojas de roupas esportivas, calçados e marcas internacionais. Horário comercial habitual divulgado: 10h–21h; confirmar funcionamento pós-feriado.",
-          "address": "Paraguay 4979, Palermo, Buenos Aires, Argentina",
-          "type": "shop",
-          "done": false
-        },
-        {
-          "id": "ba-20270102-012",
-          "time": "17:30",
-          "title": "Pausa para café ou sorvete",
-          "description": "Escolher uma das opções gastronômicas do Distrito Arcos.",
-          "address": "Paraguay 4979, Palermo, Buenos Aires, Argentina",
-          "type": "food",
-          "done": false
-        },
-        {
-          "id": "ba-20270102-013",
-          "time": "18:00",
-          "title": "Continuação das compras",
-          "description": "Comparar preços e aproveitar o tempo restante no outlet.",
-          "address": "Paraguay 4979, Palermo, Buenos Aires, Argentina",
-          "type": "shop",
-          "done": false
-        },
-        {
-          "id": "ba-20270102-014",
+          "id": "ba-20270102-col-013",
           "time": "19:30",
-          "title": "Retorno ao apartamento",
-          "description": "Preferir carro por aplicativo se houver muitas sacolas.",
+          "title": "Ferry Colônia → Buenos Aires — horário pretendido",
+          "description": "Partida dependente da compra. Chegada prevista às 20h45 se travessia durar 1h15.",
+          "address": "Terminal Fluviomarítima de Colonia, Avenida Franklin D. Roosevelt, Colonia del Sacramento, Uruguay",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-col-014",
+          "time": "20:45",
+          "title": "Chegada prevista a Buenos Aires",
+          "description": "Desembarque e procedimentos necessários antes da volta à hospedagem.",
+          "address": "Av. Elvira Rawson de Dellepiane 155, Puerto Madero Sur, Buenos Aires, Argentina",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-col-015",
+          "time": "21:30",
+          "title": "Retorno ao apartamento em Palermo Soho",
+          "description": "Horário estimado e flexível; jantar ou lanche conforme disposição.",
           "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
           "type": "home",
-          "done": false
-        },
-        {
-          "id": "ba-20270102-015",
-          "time": "20:30",
-          "title": "Jantar casual ou snacks em Palermo",
-          "description": "Local em aberto. Escolher conforme a disposição e a fome após o dia de compras.",
-          "address": "Palermo Soho, Buenos Aires, Argentina",
-          "type": "food",
           "done": false
         }
       ],
