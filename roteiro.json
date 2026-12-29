@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 6,
+  "revision": 7,
   "updated_on": "2026-12-28",
   "description": "Roteiro oficial publicado. Atualizações entram pelo GitHub; edições locais preservadas no navegador.",
   "days": {
@@ -375,11 +375,147 @@
     },
     "2027-01-02": {
       "date": "2027-01-02",
-      "title": "Palermo Soho",
-      "description": "Bairro, cafés e passeios nas proximidades da segunda hospedagem.",
-      "notes": "Programação ainda não revisada.",
-      "items": [],
-      "fixed": false
+      "title": "Outlets de Villa Crespo + Distrito Arcos",
+      "description": "Compras em Villa Crespo pela manhã, volta ao apartamento, almoço com reserva no Lo de Jesús e compras no Distrito Arcos à tarde.",
+      "notes": "Reserva de almoço no Lo de Jesús às 13h confirmada pelo viajante. Priorizar pontualidade: encerrar as compras às 12h20 e guardar as sacolas no apartamento antes do almoço; usar transporte por aplicativo se necessário. Horários das lojas são habituais e não especificamente confirmados para 02/01, após Ano-Novo. Café da manhã e jantar ficam em aberto. La Cabrera fica para outro dia, preferencialmente no Happy Hour (confirmar promoção e condições antes de ir). Malvón fica como opção de café ou brunch em outro dia. Distrito Arcos: https://www.distritoarcos.com/?lang=es. Horários flexíveis, exceto a reserva às 13h.",
+      "items": [
+        {
+          "id": "ba-20270102-001",
+          "time": "09:00",
+          "title": "Café da manhã — local a definir",
+          "description": "Escolher local em Palermo Soho ou adaptar conforme a disposição.",
+          "address": "",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-002",
+          "time": "10:15",
+          "title": "Saída do apartamento para Villa Crespo",
+          "description": "Ir a pé ou por aplicativo, conforme calor e disposição. Priorizar lojas próximas.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-003",
+          "time": "10:30",
+          "title": "Outlets da Gurruchaga",
+          "description": "Priorizar VCP (994), Prüne (875) e Penguin (836). Horários habituais de sábado: VCP a partir das 10h30; Prüne e Penguin a partir das 10h. Confirmar abertura pós-feriado.",
+          "address": "Gurruchaga 994, Villa Crespo, Buenos Aires, Argentina",
+          "type": "shop",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-004",
+          "time": "11:30",
+          "title": "Outlets da Aguirre e arredores",
+          "description": "Lacoste (Aguirre 875) e demais lojas da região, conforme abertura e interesse. Controlar o horário de saída para a reserva de almoço.",
+          "address": "Aguirre 875, Villa Crespo, Buenos Aires, Argentina",
+          "type": "shop",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-005",
+          "time": "12:20",
+          "title": "Encerrar as compras em Villa Crespo",
+          "description": "Organizar a volta com tempo para deixar as sacolas antes do almoço.",
+          "address": "",
+          "type": "shop",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-006",
+          "time": "12:30",
+          "title": "Voltar ao apartamento e guardar as compras",
+          "description": "Horário de referência para retorno. Usar Uber se necessário para chegar com folga ao restaurante.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-007",
+          "time": "12:50",
+          "title": "Chegada ao Lo de Jesús",
+          "description": "Apresentar a reserva para três pessoas e aguardar o horário confirmado.",
+          "address": "Gurruchaga 1406, Palermo Soho, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-008",
+          "time": "13:00",
+          "title": "Almoço — Lo de Jesús (reserva confirmada)",
+          "description": "Reserva confirmada pelo viajante para 13h. Parrilla argentina especializada em carnes maturadas. Site de reservas: https://www.apparta.co/lo-de-jesus-y-la-malbequeria/reservas/branch?branch_id=7475",
+          "address": "Gurruchaga 1406, Palermo Soho, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-009",
+          "time": "14:30",
+          "title": "Retorno ao apartamento e descanso",
+          "description": "Pausa após o almoço antes de partir para o Distrito Arcos.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "rest",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-010",
+          "time": "16:00",
+          "title": "Saída para o Distrito Arcos",
+          "description": "A pé ou por aplicativo conforme disposição e condições do tempo.",
+          "address": "Paraguay 4979, Palermo, Buenos Aires, Argentina",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-011",
+          "time": "16:15",
+          "title": "Compras — Distrito Arcos Premium Outlet",
+          "description": "Priorizar lojas de roupas esportivas, calçados e marcas internacionais. Horário comercial habitual divulgado: 10h–21h; confirmar funcionamento pós-feriado.",
+          "address": "Paraguay 4979, Palermo, Buenos Aires, Argentina",
+          "type": "shop",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-012",
+          "time": "17:30",
+          "title": "Pausa para café ou sorvete",
+          "description": "Escolher uma das opções gastronômicas do Distrito Arcos.",
+          "address": "Paraguay 4979, Palermo, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-013",
+          "time": "18:00",
+          "title": "Continuação das compras",
+          "description": "Comparar preços e aproveitar o tempo restante no outlet.",
+          "address": "Paraguay 4979, Palermo, Buenos Aires, Argentina",
+          "type": "shop",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-014",
+          "time": "19:30",
+          "title": "Retorno ao apartamento",
+          "description": "Preferir carro por aplicativo se houver muitas sacolas.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-015",
+          "time": "20:30",
+          "title": "Jantar casual ou snacks em Palermo",
+          "description": "Local em aberto. Escolher conforme a disposição e a fome após o dia de compras.",
+          "address": "Palermo Soho, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        }
+      ],
+      "fixed": true
     },
     "2027-01-03": {
       "date": "2027-01-03",
