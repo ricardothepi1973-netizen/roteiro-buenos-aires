@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 8,
+  "revision": 9,
   "updated_on": "2026-12-29",
   "description": "Roteiro oficial publicado. Atualizações entram pelo GitHub; edições locais preservadas no navegador.",
   "days": {
@@ -527,11 +527,129 @@
     },
     "2027-01-04": {
       "date": "2027-01-04",
-      "title": "Centro e Teatro Colón",
-      "description": "Sugestão: Obelisco, Teatro Colón e Avenida Corrientes.",
-      "notes": "Programação ainda não revisada.",
-      "items": [],
-      "fixed": false
+      "title": "Centro Histórico, Calle Florida e Avenida Corrientes",
+      "description": "Café Tortoni, Plaza de Mayo e Galerías Pacífico. Almoço no Club del Progreso, Obelisco, Teatro Colón por fora e jantar na Güerrín.",
+      "notes": "Na volta das Galerías Pacífico, seguir pela Calle Florida até a Sarmiento. O ponto das 12h45 marca a esquina onde virar à direita para chegar ao restaurante. Almoço às 13h30, com cerca de 20 minutos de folga para olhar as lojas no caminho.",
+      "items": [
+        {
+          "id": "ba-20270104-001",
+          "time": "08:30",
+          "title": "Saída de Palermo Soho",
+          "description": "Sair do apartamento de Uber rumo ao Café Tortoni, na Avenida de Mayo 825.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "transport",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-002",
+          "time": "09:00",
+          "title": "Café da manhã no Café Tortoni",
+          "description": "Depois do café, seguir pela Avenida de Mayo até a Plaza de Mayo.",
+          "address": "Café Tortoni, Av. de Mayo 825, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-003",
+          "time": "10:00",
+          "title": "Plaza de Mayo, Casa Rosada e Cabildo",
+          "description": "Passear pela praça e fotografar a Casa Rosada e o Cabildo por fora.",
+          "address": "Plaza de Mayo, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-004",
+          "time": "10:30",
+          "title": "Catedral Metropolitana",
+          "description": "Visitar a catedral em frente à praça. Depois, seguir até o início da Calle Florida.",
+          "address": "Catedral Metropolitana de Buenos Aires, San Martín y Av. Rivadavia, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-005",
+          "time": "11:15",
+          "title": "Calle Florida — ida",
+          "description": "Percorrer o calçadão em direção às Galerías Pacífico. Deixar parte das vitrines para a volta.",
+          "address": "Florida y Av. Rivadavia, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-006",
+          "time": "12:00",
+          "title": "Galerías Pacífico",
+          "description": "Conhecer a cúpula e as lojas. Sair pela Calle Florida às 12h45.",
+          "address": "Galerías Pacífico, Av. Córdoba 550, Buenos Aires, Argentina",
+          "type": "shop",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-007",
+          "time": "12:45",
+          "title": "Calle Florida — volta pela Sarmiento",
+          "description": "Voltar pela Florida no sentido da Plaza de Mayo. Na Sarmiento, virar à direita, cruzar a Av. 9 de Julio e seguir até o nº 1334. Da galeria ao restaurante são cerca de 23 minutos a pé, sem contar as paradas.",
+          "address": "Florida y Sarmiento, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-008",
+          "time": "13:30",
+          "title": "Almoço no Club del Progreso",
+          "description": "Almoço planejado para três, sem reserva confirmada. Depois, seguir a pé até o Obelisco em cerca de 8 minutos.",
+          "address": "Club del Progreso Restaurante, Sarmiento 1334, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-009",
+          "time": "15:00",
+          "title": "Obelisco e Avenida 9 de Julio",
+          "description": "Parar para fotos no cruzamento com a Avenida Corrientes e seguir até o Teatro Colón.",
+          "address": "Obelisco de Buenos Aires, Av. 9 de Julio y Av. Corrientes, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-010",
+          "time": "15:30",
+          "title": "Teatro Colón — visita externa",
+          "description": "Ver a fachada e tirar fotos, sem visita guiada.",
+          "address": "Teatro Colón, Cerrito 628, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-011",
+          "time": "16:00",
+          "title": "Avenida Corrientes, livrarias e cafés",
+          "description": "Passear pelas livrarias e fazer uma pausa para café antes de seguir até a Güerrín.",
+          "address": "Av. Corrientes y Libertad, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-012",
+          "time": "18:30",
+          "title": "Jantar na Pizzería Güerrín",
+          "description": "Jantar na Avenida Corrientes antes de voltar a Palermo Soho.",
+          "address": "Pizzería Güerrín, Av. Corrientes 1368, Buenos Aires, Argentina",
+          "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-013",
+          "time": "20:00",
+          "title": "Retorno ao apartamento",
+          "description": "Voltar para o apartamento em Palermo Soho.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "home",
+          "done": false
+        }
+      ],
+      "fixed": true
     },
     "2027-01-05": {
       "date": "2027-01-05",
