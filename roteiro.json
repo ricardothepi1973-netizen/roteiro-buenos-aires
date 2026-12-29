@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 10,
+  "revision": 11,
   "updated_on": "2026-12-29",
   "description": "Roteiro oficial publicado. Atualizações entram pelo GitHub; edições locais preservadas no navegador.",
   "days": {
@@ -362,12 +362,30 @@
           "done": false
         },
         {
+          "id": "ba-20270101-passeio-noite",
+          "time": "19:30",
+          "title": "Entardecer em Palermo Soho",
+          "description": "Continuar a pé pelos arredores da Plaza Serrano. Aproveitar a luz do fim da tarde para ver os murais das passagens Santa Rosa e Soria, com tempo livre até o jantar.",
+          "address": "Plaza Julio Cortázar, Palermo Soho, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
           "id": "ba-20270101-014",
-          "time": "20:00",
+          "time": "21:00",
           "title": "Jantar opcional em Palermo",
           "description": "Sem horário rígido nem reserva. Pani Pizza Feroz é uma opção para pizza, massas ou snacks; se já tiverem comido antes, adaptar ou dispensar esta parada.",
           "address": "Honduras 4999, Palermo Soho, Buenos Aires, Argentina",
           "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270101-volta-noite",
+          "time": "22:30",
+          "title": "Volta ao apartamento — horário flexível",
+          "description": "Voltar após o jantar ou mais cedo, se preferirem descansar depois da mudança de hospedagem.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "home",
           "done": false
         }
       ],
@@ -626,18 +644,36 @@
           "id": "ba-20270103-012",
           "time": "18:00",
           "title": "Descanso no apartamento",
-          "description": "Tempo livre para descansar antes do jantar.",
+          "description": "Descansar depois de San Telmo e La Boca. A próxima saída será a pé, às 19h30.",
           "address": "",
           "type": "rest",
           "done": false
         },
         {
+          "id": "ba-20270103-passeio-noite",
+          "time": "19:30",
+          "title": "Passeio ao entardecer em Palermo Soho",
+          "description": "Sair a pé do apartamento e passear pelas ruas do bairro. Escolher onde jantar sem precisar fazer outro deslocamento longo.",
+          "address": "",
+          "type": "visit",
+          "done": false
+        },
+        {
           "id": "ba-20270103-013",
-          "time": "20:00",
+          "time": "21:00",
           "title": "Jantar em Palermo Soho",
           "description": "Escolher o restaurante ou fazer um lanche perto do apartamento, conforme a disposição do grupo.",
           "address": "",
           "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270103-volta-noite",
+          "time": "22:30",
+          "title": "Volta ao apartamento — horário flexível",
+          "description": "Retornar depois do jantar, conforme o ritmo do grupo.",
+          "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
+          "type": "home",
           "done": false
         }
       ],
@@ -743,23 +779,41 @@
           "id": "ba-20270104-011",
           "time": "16:00",
           "title": "Avenida Corrientes, livrarias e cafés",
-          "description": "Passear pelas livrarias e fazer uma pausa para café antes de seguir até a Güerrín.",
+          "description": "Explorar as livrarias e as vitrines da Avenida Corrientes depois das fotos no Teatro Colón.",
           "address": "Av. Corrientes y Libertad, Buenos Aires, Argentina",
           "type": "visit",
           "done": false
         },
         {
+          "id": "ba-20270104-pausa-tarde",
+          "time": "18:00",
+          "title": "Pausa para café e descanso",
+          "description": "Escolher um café na própria Corrientes e descansar antes da caminhada ao entardecer.",
+          "address": "",
+          "type": "rest",
+          "done": false
+        },
+        {
+          "id": "ba-20270104-passeio-noite",
+          "time": "19:30",
+          "title": "Corrientes ao entardecer",
+          "description": "Caminhar pelo trecho de pedestres, ver as fachadas iluminadas dos teatros e seguir em direção à Güerrín. Reservar uma margem para a fila.",
+          "address": "Av. Corrientes y Uruguay, Buenos Aires, Argentina",
+          "type": "visit",
+          "done": false
+        },
+        {
           "id": "ba-20270104-012",
-          "time": "18:30",
+          "time": "20:30",
           "title": "Jantar na Pizzería Güerrín",
-          "description": "Jantar na Avenida Corrientes antes de voltar a Palermo Soho.",
+          "description": "Jantar na Güerrín. O horário é uma referência e pode variar conforme a espera.",
           "address": "Pizzería Güerrín, Av. Corrientes 1368, Buenos Aires, Argentina",
           "type": "food",
           "done": false
         },
         {
           "id": "ba-20270104-013",
-          "time": "20:00",
+          "time": "22:00",
           "title": "Retorno ao apartamento",
           "description": "Voltar para o apartamento em Palermo Soho.",
           "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
@@ -771,17 +825,17 @@
     },
     "2027-01-05": {
       "date": "2027-01-05",
-      "title": "Recoleta",
-      "description": "Sugestão: pontos culturais e El Ateneo Grand Splendid.",
-      "notes": "Programação ainda não revisada.",
+      "title": "Tigre e Delta do Paraná",
+      "description": "Bate-volta a Tigre. Navegação, Puerto de Frutos e passeio à beira do rio em planejamento.",
+      "notes": "O ramal direto Retiro–Tigre da linha Mitre estará suspenso por obras em 05/01. Definir o transporte e o horário do barco antes de fechar o dia.",
       "items": [],
       "fixed": false
     },
     "2027-01-06": {
       "date": "2027-01-06",
-      "title": "Tigre e Delta",
-      "description": "Sugestão inicial de bate-volta, ainda não decidida.",
-      "notes": "Programação ainda não revisada.",
+      "title": "Recoleta, El Ateneo e MALBA",
+      "description": "Quarta-feira em Recoleta com a livraria El Ateneo Grand Splendid e o MALBA.",
+      "notes": "Dia escolhido para aproveitar a tarifa reduzida de quarta-feira no MALBA. Horários em planejamento.",
       "items": [],
       "fixed": false
     },
