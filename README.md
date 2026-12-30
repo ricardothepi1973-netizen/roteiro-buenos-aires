@@ -1,6 +1,14 @@
-# Buenos Aires — Roteiro da Família (PWA v3.0.0)
+# Buenos Aires — Roteiro da Família (PWA v3.0.1)
 
 Aplicativo Android instalável pelo Chrome: https://ricardothepi1973-netizen.github.io/roteiro-buenos-aires/
+
+## Conclusão de etapas na versão 3.0.1
+
+No roteiro, toque em **Concluído** para marcar a etapa. O botão muda para **✓ Feito** e o contador mostra quantas etapas do dia foram concluídas. Para desmarcar, toque em **✓ Feito**.
+
+Cada toque atualiza a tela e grava a mudança localmente, inclusive sem internet. A confirmação da nuvem mantém a posição na agenda. Se uma pessoa marcar a etapa e outra mudar a data ou o horário, o app combina as duas alterações. Edições incompatíveis continuam exigindo uma escolha em Ajustes.
+
+Para receber a atualização, reabra o app conectado à internet e confira a versão no cabeçalho. Não é preciso limpar os dados do navegador, restaurar o roteiro, desvincular a conta ou mudar a revisão de `roteiro.json`.
 
 ## Arquitetura
 
@@ -70,8 +78,7 @@ A versão 3.0.0 integra o projeto Firebase `roteiro-buenos-aires-2026-27` (Spark
 ### Testes de homologação
 
 ```sh
-node tests/finance.test.cjs
-node tests/cloud.test.cjs
+node --test tests/*.test.cjs
 ```
 
 Testes executados: regressões da agenda e do financeiro, união de alterações em registros distintos, detecção de conflitos, transferência de etapa, exclusão, primeira migração e manutenção da revisão. As regras foram publicadas no ambiente Firebase real. A validação ponta a ponta com os dispositivos do proprietário, o login real e os cenários de permissão ainda precisa ser feita. Não inicie a migração pelo computador vazio.
