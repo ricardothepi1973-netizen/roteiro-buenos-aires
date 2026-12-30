@@ -47,3 +47,10 @@
 .cloud-member{justify-content:space-between;font-size:12px;overflow-wrap:anywhere}
 .cloud-conflicts{background:#fff3db;border:1px solid #f0d6a1;border-radius:12px;padding:12px;margin-top:12px;font-size:12px}
 .cloud-card #cloud-backup{margin-top:12px}
+
+/* A área do botão permanece estável ao marcar uma etapa no celular. */
+.item-tools [data-action="done"]{min-height:44px;min-width:102px;touch-action:manipulation;font-size:12px;color:#135f64;background:#ebf6f5;border:1px solid #b2d8d5;border-radius:10px}
+.item-tools [data-action="done"][aria-pressed="true"]{color:white;background:#246e59;border-color:#246e59}
+.item-tools [data-action="done"]:focus-visible{outline:3px solid #ecb150;outline-offset:2px}
+.timeline-item.checked{background:#f6fbf9}
+#item-count{text-align:right}

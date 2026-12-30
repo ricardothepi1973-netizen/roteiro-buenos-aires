@@ -44,21 +44,28 @@
     for(const d of dates)out.days[d].items=[];
     out.expenses=[];out.budgets={};
     for(const k of new Set([...b.keys(),...l.keys(),...r.keys()])){
-      const before=b.get(k),here=l.get(k),there=r.get(k);
+      const [kind,key,field]=JSON.parse(k);
+      let before=b.get(k),here=l.get(k),there=r.get(k);
+      // Marcar/desmarcar é independente de editar ou mover a mesma etapa.
+      // Se houve exclusão, continue tratando a edição concorrente como conflito.
+      if(kind==='stop'&&before&&here&&there&&
+          (!!here.item.done!==!!before.item.done||!!there.item.done!==!!before.item.done)){
+        const done=!before.item.done;
+        const withDone=entry=>({...entry,item:{...entry.item,done}});
+        before=withDone(before);here=withDone(here);there=withDone(there);
+      }
       let chosen;
       if(equal(here,there)||equal(there,before))chosen=here;
       else if(equal(here,before))chosen=there;
       else{
-        const [kind,key,field]=JSON.parse(k);
         conflicts.push({kind,key,field:field||null,label:kind==='expense'?(here?.title||there?.title||key):kind==='stop'?(here?.item?.title||there?.item?.title||key):kind==='day'?(key+' · '+field):'Orçamento '+key});
         chosen=preference==='local'?here:there;
       }
       if(chosen===undefined)continue;
-      const [type,key,field]=JSON.parse(k);
-      if(type==='expense')out.expenses.push(clone(chosen));
-      else if(type==='stop')out.days[chosen.date].items.push(clone(chosen.item));
-      else if(type==='budget')out.budgets[key]=chosen;
-      else if(type==='day')out.days[key][field]=clone(chosen);
+      if(kind==='expense')out.expenses.push(clone(chosen));
+      else if(kind==='stop')out.days[chosen.date].items.push(clone(chosen.item));
+      else if(kind==='budget')out.budgets[key]=chosen;
+      else if(kind==='day')out.days[key][field]=clone(chosen);
     }
     out.baseRevision=Math.max(Number(local.baseRevision)||3,Number(remote.baseRevision)||3);
     out.planRevision=Math.max(Number(local.planRevision)||3,Number(remote.planRevision)||3);

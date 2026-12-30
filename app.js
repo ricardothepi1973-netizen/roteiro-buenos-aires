@@ -121,6 +121,8 @@
   function isValid(obj){return !!(obj&&typeof obj==='object'&&obj.version===1&&obj.days&&DATE_LIST.every(d=>obj.days[d]&&Array.isArray(obj.days[d].items))&&Array.isArray(obj.expenses));}
   let publishedBaseline=null;
   let saveTimer=null;
+  let eventsBound=false;
+  let renderedListKey=null;
   let checkInProgress=false;
   let didReceiveUpdate=false;
   function cloneValue(x){return JSON.parse(JSON.stringify(x));}
@@ -188,14 +190,28 @@
     }
   }
   
-  function save(notifyCloud=true){
+  function save(notifyCloud=true,immediate=false){
     sortAllDays();
     data.updatedAt=new Date().toISOString();
     try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}
     catch(e){toast('Armazenamento local indisponível; exporte o backup.');}
     clearTimeout(saveTimer);
-    saveTimer=setTimeout(()=>persistDB(),180);
-    if(notifyCloud)window.BACloud?.changed();
+    if(immediate)persistDB();
+    else saveTimer=setTimeout(()=>persistDB(),180);
+    if(notifyCloud){
+      try{window.BACloud?.changed();}
+      catch(err){console.warn('Falha ao avisar a nuvem sobre a edição local:',err);}
+    }
+  }
+
+  // Outra aba pode ter gravado um toque enquanto esta ainda buscava o roteiro.
+  function readNewerLocal(){
+    const latest=load(false);
+    if(latest&&Date.parse(latest.updatedAt)>(Date.parse(data.updatedAt)||0)){
+      data=latest;
+      sortAllDays();
+    }
+    return latest;
   }
   
   async function refreshPublishedData(silent=false){
@@ -209,6 +225,7 @@
       if(!res.ok)throw Error('HTTP '+res.status);
       const remote=await res.json();
       if(!publishedValid(remote))throw Error('Estrutura inválida do roteiro publicado');
+      if(!eventsBound)readNewerLocal();
       const previousRev=Number(data.baseRevision||3);
       if(remote.revision>previousRev){
         const previous=publishedBaseline&&publishedValid(publishedBaseline)?publishedBaseline:{revision:3,days:initialData().days};
@@ -216,13 +233,13 @@
         didReceiveUpdate=true;
         changed=true;
         if(!silent){
-          renderDates();renderAgenda();renderExpenses();renderMapLinks();
+          renderDates(false);renderAgenda();renderExpenses();renderMapLinks();
           if(currentTab==='mapa')renderMap();
           toast('Nova versão do roteiro recebida. Suas edições foram preservadas.');
         }
       }
-      publishedBaseline=remote;
-      save();
+      if(remote.revision>=previousRev)publishedBaseline=remote;
+      if(changed)save();
       const stateLabel=$('#baseline-status');if(stateLabel)stateLabel.textContent=`Base publicada: revisão ${remote.revision} · Dados locais em IndexedDB.`;
       if(!silent&&!changed)toast('Roteiro conferido: nenhuma alteração nova.');
       return {ok:true,changed};
@@ -250,7 +267,9 @@
     }catch(err){console.warn('Falha ao restaurar o banco; usando backup:',err);data=legacy||initialData();}
     sortAllDays();
     await refreshPublishedData(true);
-    save();
+    const latest=readNewerLocal();
+    if(!latest||Date.parse(data.updatedAt)>Date.parse(latest.updatedAt))save(false);
+    else persistDB();
   }
 
   function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -263,7 +282,7 @@
       ${s.description?`<p class="item-detail">${escapeHTML(s.description)}</p>`:''}
       ${s.address?`<p class="item-address">⌖ ${escapeHTML(s.address)}</p>`:''}
       <div class="item-tools">
-        <button class="small-action ${done?'done':''}" data-action="done" data-id="${escapeHTML(s.id)}" aria-label="${done?'Desmarcar':'Marcar'} concluído">${done?'✓ Feito':'○ Concluído'}</button>
+        <button type="button" class="small-action ${done?'done':''}" data-action="done" data-id="${escapeHTML(s.id)}" data-index="${i}" aria-pressed="${done}" aria-label="${done?'Desmarcar':'Marcar'} concluído">${done?'✓ Feito':'○ Concluído'}</button>
         ${s.address?`<button class="small-action" data-action="navigate" data-id="${escapeHTML(s.id)}">↗ Navegar</button>`:''}
         ${selectedDate==='2026-12-30'&&s.title.includes('Galileo')?`<a class="small-action" href="${escapeHTML(GALILEO_BOOKING)}" target="_blank" rel="noopener noreferrer">↗ Galileo</a>`:''}
         <button class="small-action" data-action="edit" data-id="${escapeHTML(s.id)}">✎ Editar</button>
@@ -274,16 +293,31 @@
         <button class="small-action danger" data-action="delete" data-id="${escapeHTML(s.id)}" aria-label="Excluir parada">✕</button>
       </div></article>`;
   }
-  function renderDates(){
+  function renderDates(reveal=true){
     $('#date-strip').innerHTML=DATE_LIST.map(date=>{
       const d=new Date(`${date}T12:00:00`), day=data.days[date];
       const week=d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','');
       const mon=d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
       return `<button class="date-chip ${date===selectedDate?'active':''} ${day.fixed?'done-day':''}" data-date="${date}" aria-pressed="${date===selectedDate}"><span class="weekday">${escapeHTML(week)}</span><span class="daynumber">${d.getDate()}</span><span class="month">${escapeHTML(mon)}</span><span class="indicator"></span></button>`;
     }).join('');
-    $('#date-strip .date-chip.active')?.scrollIntoView({block:'nearest',inline:'nearest'});
+    if(reveal)$('#date-strip .date-chip.active')?.scrollIntoView({block:'nearest',inline:'nearest'});
   }
   function baseForDate(date){return date<'2027-01-01'?HOME_PM:HOME_SOHO;}
+  function renderProgress(day){
+    const total=day.items.length,doneCount=day.items.filter(s=>s.done).length;
+    $('#item-count').textContent=total?doneCount+' de '+total+(total===1?' etapa concluída':' etapas concluídas'):'0 etapas';
+    for(const button of $$('#items-list [data-action="done"]')){
+      const step=day.items[Number(button.dataset.index)];
+      if(!step||String(step.id??'')!==button.dataset.id)continue;
+      const done=!!step.done;
+      if(button.getAttribute('aria-pressed')===String(done))continue;
+      button.closest('.timeline-item').classList.toggle('checked',done);
+      button.classList.toggle('done',done);
+      button.setAttribute('aria-pressed',String(done));
+      button.setAttribute('aria-label',done?'Desmarcar concluído':'Marcar concluído');
+      button.textContent=done?'✓ Feito':'○ Concluído';
+    }
+  }
   function renderAgenda(){
     const day=data.days[selectedDate];
     sortDayItems(day);
@@ -293,8 +327,14 @@
     $('#base-address').textContent=baseForDate(selectedDate);
     $('#day-status').className='status '+(day.fixed?'fixed':'');
     $('#day-status').textContent=day.fixed?'Dia consolidado':'Em planejamento';
-    $('#item-count').textContent=`${day.items.length} ${day.items.length===1?'etapa':'etapas'}`;
-    $('#items-list').innerHTML=day.items.length?day.items.map(stopHTML).join(''):'<div class="empty-block">Ainda não há horários definidos para este dia.<br>Toque em <strong>Adicionar parada</strong> para começar.</div>';
+    // Manter o alvo do toque e o foco quando só mudam marcações ou a confirmação da nuvem.
+    const listKey=JSON.stringify([selectedDate,day.items.map(({done,...rest})=>rest),
+      data.expenses.map(e=>e.stopId).filter(Boolean).sort()]);
+    if(listKey!==renderedListKey){
+      $('#items-list').innerHTML=day.items.length?day.items.map(stopHTML).join(''):'<div class="empty-block">Ainda não há horários definidos para este dia.<br>Toque em <strong>Adicionar parada</strong> para começar.</div>';
+      renderedListKey=listKey;
+    }
+    renderProgress(day);
     $('#day-notes').value=day.notes||'';
   }
   function expenseCategory(e){return Object.hasOwn(EXPENSE_CATEGORIES,e.category)?e.category:'uncategorized';}
@@ -412,16 +452,23 @@
     $('#item-dialog').showModal();
     if(moveOnly)$('#field-date').focus();
   }
-  function handleItemAction(action,stopId){
-    const day=data.days[selectedDate],index=day.items.findIndex(x=>x.id===stopId);
+  function handleItemAction(action,stopId,rowIndex){
+    const day=data.days[selectedDate];
+    const index=action==='done'&&day.items[rowIndex]&&String(day.items[rowIndex].id??'')===stopId
+      ?rowIndex:day.items.findIndex(x=>String(x.id)===String(stopId));
     if(index<0)return;
     const stop=day.items[index];
     if(action==='navigate'){if(stop.address)window.open(mapURL(stop.address),'_blank','noopener,noreferrer');return;}
     if(action==='edit'){editItem(stop);return;}
     if(action==='move'){editItem(stop,true);return;}
     if(action==='expense'){openExpense(null,stop);return;}
-    if(action==='done')stop.done=!stop.done;
-    else if(action==='delete'){
+    if(action==='done'){
+      stop.done=!stop.done;
+      renderProgress(day);
+      save(true,true);
+      return;
+    }
+    if(action==='delete'){
       if(!confirm(`Excluir “${stop.title}” deste dia?`))return;
       day.items.splice(index,1);
     }else return;
@@ -446,6 +493,8 @@
     $('#input-import').value='';
   }
   function initEvents(){
+    if(eventsBound)return;
+    eventsBound=true;
     $('#date-strip').addEventListener('click',e=>{const btn=e.target.closest('[data-date]');if(btn)changeDate(btn.dataset.date);});
     $('.tabbar').addEventListener('click',e=>{const btn=e.target.closest('[data-tab]');if(btn)setTab(btn.dataset.tab);});
     $('#btn-add').addEventListener('click',()=>editItem());
@@ -454,7 +503,10 @@
       const day=data.days[selectedDate];$('#field-day-title').value=day.title;$('#field-day-description').value=day.description;$('#field-day-fixed').checked=!!day.fixed;$('#day-dialog').showModal();
     });
     $('#day-form').addEventListener('submit',e=>{e.preventDefault();const day=data.days[selectedDate];day.title=$('#field-day-title').value.trim()||day.title;day.description=$('#field-day-description').value.trim();day.fixed=$('#field-day-fixed').checked;save();$('#day-dialog').close();renderDates();renderAgenda();toast('Resumo do dia atualizado.');});
-    $('#items-list').addEventListener('click',e=>{const btn=e.target.closest('[data-action]');if(btn)handleItemAction(btn.dataset.action,btn.dataset.id);});
+    $('#items-list').addEventListener('click',e=>{
+      const btn=e.target.closest('[data-action]');
+      if(btn)handleItemAction(btn.dataset.action,btn.dataset.id,Number(btn.dataset.index));
+    });
     $('#day-notes').addEventListener('input',e=>{data.days[selectedDate].notes=e.target.value;save();});
     $('#item-form').addEventListener('submit',e=>{
       e.preventDefault();
@@ -522,7 +574,7 @@
     $('#input-import').addEventListener('change',e=>importBackup(e.target.files[0]));
     $('#btn-favorites').addEventListener('click',()=>window.open(FAVORITES,'_blank','noopener,noreferrer'));
     $('#btn-reset').addEventListener('click',()=>{if(window.BACloud?.attached()){toast('Desvincule a nuvem antes de restaurar.');return;}if(!confirm('Apagar todas as edições, gastos e orçamento deste aparelho? Esta ação não pode ser desfeita.'))return;data=publishedBaseline&&publishedValid(publishedBaseline)?{...initialData(),days:cloneValue(publishedBaseline.days),baseRevision:publishedBaseline.revision}:initialData();sortAllDays();save();changeDate(DATE_LIST[0]);renderExpenses();toast('Roteiro publicado restaurado.');});
-    window.addEventListener('storage',e=>{if(e.key===DATA_KEY){data=load();renderDates();renderAgenda();renderExpenses();}});
+    window.addEventListener('storage',e=>{if(e.key===DATA_KEY){data=load();renderDates(false);renderAgenda();renderExpenses();}});
   }
 
   // Mapa de visualização baseado em OpenStreetMap; navegação real pelo Google Maps.
@@ -584,17 +636,19 @@
   async function init(){
     await hydrateData();
     renderDates();renderAgenda();renderExpenses();initEvents();
-    window.BACloud?.start({
+    const adapter={
       get:()=>cloneValue(data),
       apply:(next,metadata)=>{
         data={...cloneValue(next),cloudSync:cloneValue(metadata)};
-        save(false);renderDates();renderAgenda();renderExpenses();renderMapLinks();
+        save(false);renderDates(false);renderAgenda();renderExpenses();renderMapLinks();
         if(currentTab==='mapa')renderMap();
       },
       detach:()=>{delete data.cloudSync;save(false);},
       editing:()=>!!document.querySelector('dialog[open]')||document.activeElement===$('#day-notes'),
       notify:toast
-    });
+    };
+    try{window.BACloud?.start(adapter);}
+    catch(err){console.warn('Sincronização indisponível. Agenda local ativa.',err);}
     const status=$('#baseline-status');if(status)status.textContent=`Base publicada: revisão ${data.baseRevision||3} · Edições locais preservadas no IndexedDB.`;
     if(didReceiveUpdate)toast('Roteiro atualizado. Alterações locais preservadas.');
     if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
@@ -609,7 +663,7 @@
       if(document.hidden)persistDB();
       else{
         refreshPublishedData(true).then(result=>{if(result?.changed){
-          renderDates();renderAgenda();renderExpenses();if(currentTab==='mapa')renderMap();
+          renderDates(false);renderAgenda();renderExpenses();if(currentTab==='mapa')renderMap();
           toast('Roteiro atualizado pela internet.');
         }});
         if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{});
@@ -619,6 +673,6 @@
   }
   init().catch(err=>{
     console.warn('Falha inicial da aplicação:',err);
-    renderDates();renderAgenda();renderExpenses();initEvents();
+    if(!eventsBound){renderDates();renderAgenda();renderExpenses();initEvents();}
   });
 })();
