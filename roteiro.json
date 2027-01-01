@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 12,
+  "revision": 13,
   "updated_on": "2027-01-01",
   "description": "Roteiro oficial publicado. Atualizações entram pelo GitHub; edições locais preservadas no navegador.",
   "days": {
@@ -394,8 +394,8 @@
     "2027-01-02": {
       "date": "2027-01-02",
       "title": "Bate-volta a Colônia do Sacramento (Uruguai)",
-      "description": "Ferry das 8h30 comprado. Saída de Palermo às 5h45. Conferir no bilhete o terminal de ida e o horário da volta.",
-      "notes": "Na véspera, separem os bilhetes e os documentos originais dos três. Confiram o terminal, a hora de apresentação e a volta. A saída das 8h30 aparece na grade da Buquebus. Para o fim da tarde, considerei a volta às 19h15 ou 19h30, ainda a confirmar. Se a partida for mais cedo, saiam do centro 2h30 antes dela. Sigam o horário indicado pela companhia. Se a reserva de 2/1 às 13h no Lo de Jesús ainda estiver ativa, é preciso remarcar ou cancelar.",
+      "description": "Buquebus confirmada. Ida às 8h30 e volta às 17h. Saída de Palermo às 5h45 e do centro de Colônia às 14h30.",
+      "notes": "Separem os bilhetes e os documentos originais dos três na véspera. Apresentem-se à Buquebus às 6h30 em Buenos Aires e às 15h em Colônia. Se o desembarque ou o almoço atrasar, encurtem as paradas opcionais e mantenham a saída para o porto às 14h30. Se a reserva de 2/1 às 13h no Lo de Jesús ainda estiver ativa, é preciso remarcar ou cancelar.",
       "items": [
         {
           "id": "ba-20270102-col-001",
@@ -409,27 +409,27 @@
         {
           "id": "ba-20270102-col-002",
           "time": "05:45",
-          "title": "Uber de Palermo ao porto • conferir terminal",
-          "description": "Confiram a empresa no bilhete antes de chamar o carro. Para a Buquebus, usem Av. Antártida Argentina 821, Dársena Norte. Para a Colonia Express, usem Av. Elvira Rawson de Dellepiane 155, Puerto Madero Sur.",
-          "address": "",
+          "title": "Uber de Palermo ao terminal da Buquebus",
+          "description": "Saiam de Palermo às 5h45. No Uber, selecionem a Buquebus em Dársena Norte, na Av. Antártida Argentina 821.",
+          "address": "Terminal Buquebus, Av. Antártida Argentina 821, Dársena Norte, Buenos Aires, Argentina",
           "type": "transport",
           "done": false
         },
         {
           "id": "ba-20270102-col-003",
           "time": "06:30",
-          "title": "Check-in e imigração",
-          "description": "Cheguem com duas horas de antecedência. Apresentem os bilhetes e documentos, passem pelos controles e confiram o portão de embarque.",
-          "address": "",
+          "title": "Check-in da Buquebus e imigração",
+          "description": "Apresentem os bilhetes e os documentos dos três. Depois dos controles, confiram o portão de embarque.",
+          "address": "Terminal Buquebus, Av. Antártida Argentina 821, Dársena Norte, Buenos Aires, Argentina",
           "type": "transport",
           "done": false
         },
         {
           "id": "ba-20270102-col-004",
           "time": "08:30",
-          "title": "Ferry Buenos Aires → Colônia • comprado",
-          "description": "Saída confirmada para as 8h30. A travessia prevista é de cerca de 1h30.",
-          "address": "",
+          "title": "Buquebus • Buenos Aires → Colônia",
+          "description": "Passagens compradas para as 8h30. Travessia prevista de cerca de 1h30.",
+          "address": "Terminal Buquebus, Av. Antártida Argentina 821, Dársena Norte, Buenos Aires, Argentina",
           "type": "transport",
           "done": false
         },
@@ -437,7 +437,7 @@
           "id": "ba-20270102-col-005",
           "time": "10:00",
           "title": "Chegada prevista a Colônia",
-          "description": "Desembarquem e aproveitem a parada no terminal para localizar o balcão de volta e conferir o horário de apresentação.",
+          "description": "Ao desembarcar, localizem o balcão da Buquebus para a volta. Este é o ponto de encontro às 15h.",
           "address": "Terminal Fluviomarítima de Colonia, Av. Franklin D. Roosevelt y Rivera, Colonia del Sacramento, Uruguay",
           "type": "transport",
           "done": false
@@ -462,99 +462,99 @@
         },
         {
           "id": "ba-20270102-col-008",
-          "time": "11:10",
+          "time": "11:00",
           "title": "Plaza Mayor, ruínas e farol",
-          "description": "Atravessem a praça até as ruínas do Convento de San Francisco. A subida ao farol é opcional, se estiver aberto e a fila for curta.",
+          "description": "Atravessem a Plaza Mayor até as ruínas do Convento de San Francisco. Vejam o farol por fora. A subida é opcional se estiver aberto e sem fila.",
           "address": "Faro de Colonia del Sacramento, Colonia del Sacramento, Uruguay",
           "type": "visit",
           "done": false
         },
         {
           "id": "ba-20270102-col-017",
-          "time": "11:55",
+          "time": "11:30",
           "title": "Bastión de San Pedro e Paseo de San Gabriel",
-          "description": "Do farol, sigam pela beira do Rio da Prata. Parem para apreciar a vista e voltem pelas ruas do centro em direção à Plaza de Armas.",
+          "description": "Do farol, sigam pela orla do Rio da Prata até o bastião. Continuem pelo Paseo de San Gabriel em direção ao Puerto de Yates.",
           "address": "Bastión de San Pedro de Alcántara, Colonia del Sacramento, Uruguay",
           "type": "visit",
           "done": false
         },
         {
+          "id": "ba-20270102-col-010",
+          "time": "11:55",
+          "title": "Puerto de Yates e lojas de artesanato",
+          "description": "Vejam os veleiros a partir da orla e sigam para a Plaza de Armas. Se tiverem tempo, espiem as lojas de artesanato no caminho.",
+          "address": "Puerto de Yates, Colonia del Sacramento, Uruguay",
+          "type": "visit",
+          "done": false
+        },
+        {
           "id": "ba-20270102-col-009",
-          "time": "12:30",
+          "time": "12:15",
           "title": "Plaza de Armas e Basílica do Santíssimo Sacramento",
-          "description": "Passeiem pela praça Manuel Lobo e conheçam a basílica por fora. Se estiver aberta, dá tempo de entrar antes do almoço.",
+          "description": "Passeiem pela praça Manuel Lobo e vejam a basílica. Se estiver aberta, dá tempo de uma visita breve antes do almoço.",
           "address": "Basílica del Santísimo Sacramento, Colonia del Sacramento, Uruguay",
           "type": "visit",
           "done": false
         },
         {
           "id": "ba-20270102-col-007",
-          "time": "13:00",
+          "time": "12:30",
           "title": "Almoço no centro histórico",
-          "description": "O Mesón de la Plaza, perto da basílica, é uma opção para o almoço por conta própria. Se houver fila, há outros restaurantes na praça.",
+          "description": "Sugestão de almoço por conta própria no Mesón de la Plaza, perto da basílica. Se houver muita espera, escolham outro restaurante na praça. Peçam a conta até as 14h.",
           "address": "Mesón de la Plaza, Vasconcellos 153, Colonia del Sacramento, Uruguay",
           "type": "food",
           "done": false
         },
         {
-          "id": "ba-20270102-col-010",
-          "time": "14:30",
-          "title": "Puerto de Yates e lojas de artesanato",
-          "description": "Apreciem os veleiros a partir da orla. Depois, passem pelas lojas de artesanato a caminho da Avenida General Flores.",
-          "address": "Puerto de Yates, Colonia del Sacramento, Uruguay",
-          "type": "visit",
-          "done": false
-        },
-        {
           "id": "ba-20270102-col-011",
-          "time": "15:35",
-          "title": "Café ou sorvete na General Flores",
-          "description": "Pausa à sombra. Confiram a hora da volta. Para o ferry das 19h15 ou das 19h30, saiam daqui até as 16h40.",
+          "time": "14:00",
+          "title": "Café ou sorvete na General Flores • opcional",
+          "description": "Se sobrar tempo, façam uma pausa a caminho do porto. Se o almoço se estender, sigam direto para o terminal.",
           "address": "Avenida General Flores y Del Comercio, Colonia del Sacramento, Uruguay",
           "type": "food",
           "done": false
         },
         {
           "id": "ba-20270102-col-018",
-          "time": "16:40",
-          "title": "Sair a pé para o terminal",
-          "description": "Reservem até meia hora para a caminhada até o porto. Se o ferry sair antes das 19h15, antecipem esta etapa para 2h30 antes da partida.",
+          "time": "14:30",
+          "title": "Sair a pé para o terminal da Buquebus",
+          "description": "Deixem o centro histórico até as 14h30. Reservem 30 minutos para caminhar até o terminal e localizar o balcão de embarque.",
           "address": "Terminal Fluviomarítima de Colonia, Av. Franklin D. Roosevelt y Rivera, Colonia del Sacramento, Uruguay",
           "type": "transport",
           "done": false
         },
         {
           "id": "ba-20270102-col-012",
-          "time": "17:10",
-          "title": "Check-in de volta em Colônia",
-          "description": "Horário calculado para as saídas das 19h15 ou 19h30. Façam o check-in e os controles seguindo o bilhete.",
+          "time": "15:00",
+          "title": "Check-in da Buquebus em Colônia",
+          "description": "Apresentem-se no terminal duas horas antes da partida. Façam o check-in e passem pelos controles de embarque.",
           "address": "Terminal Fluviomarítima de Colonia, Av. Franklin D. Roosevelt y Rivera, Colonia del Sacramento, Uruguay",
           "type": "transport",
           "done": false
         },
         {
           "id": "ba-20270102-col-013",
-          "time": "19:15",
-          "title": "Ferry de volta • horário a confirmar",
-          "description": "Confiram a passagem. As referências são 19h15 pela Buquebus e 19h30 pela Colonia Express, como no plano anterior. Vale o horário do bilhete.",
+          "time": "17:00",
+          "title": "Buquebus • Colônia → Buenos Aires",
+          "description": "Passagens compradas para as 17h. Chegada prevista a Buenos Aires por volta das 18h30.",
           "address": "Terminal Fluviomarítima de Colonia, Av. Franklin D. Roosevelt y Rivera, Colonia del Sacramento, Uruguay",
           "type": "transport",
           "done": false
         },
         {
           "id": "ba-20270102-col-014",
-          "time": "20:30",
-          "title": "Chegada estimada a Buenos Aires",
-          "description": "Previsão de chegada às 20h30 se a saída for às 19h15, ou às 20h45 se for às 19h30. Após o desembarque, chamem o carro para Palermo.",
-          "address": "",
+          "time": "18:30",
+          "title": "Chegada prevista a Buenos Aires",
+          "description": "Após desembarcar no terminal da Buquebus, chamem um Uber para o apartamento em Palermo Soho.",
+          "address": "Terminal Buquebus, Av. Antártida Argentina 821, Dársena Norte, Buenos Aires, Argentina",
           "type": "transport",
           "done": false
         },
         {
           "id": "ba-20270102-col-015",
-          "time": "21:30",
+          "time": "19:15",
           "title": "Volta ao apartamento em Palermo Soho",
-          "description": "Chegada aproximada. Jantar ou lanche perto do apartamento, conforme a disposição.",
+          "description": "Chegada aproximada. Noite livre para descansar e jantar perto do apartamento.",
           "address": "Gorriti 4762, Palermo Soho, Buenos Aires, Argentina",
           "type": "home",
           "done": false
