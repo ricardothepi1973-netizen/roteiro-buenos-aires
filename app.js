@@ -405,8 +405,28 @@
     const origin=trimmed[0],destination=trimmed[trimmed.length-1], middle=trimmed.slice(1,-1);
     return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}${middle.length?`&waypoints=${middle.map(encodeURIComponent).join('%7C')}`:''}&travelmode=${encodeURIComponent(mode)}`;
   }
+  // O passeio de Colônia começa e termina no porto uruguaio.
+  const inUruguay=address=>/\bUruguay\s*$/i.test(address||'');
+  function coloniaWalk(){
+    if(selectedDate!=='2027-01-02')return [];
+    return data.days[selectedDate].items.filter(s=>inUruguay(s.address))
+      .filter((s,i,stops)=>!i||s.address!==stops[i-1].address);
+  }
   function routesOfDay(){
     const addresses=data.days[selectedDate].items.map(x=>x.address).filter(Boolean);
+    const walk=coloniaWalk();
+    if(walk.length){
+      // Até três pontos intermediários por link. Cada trecho retoma o ponto anterior.
+      if(walk.length===1)return [['Colônia a pé',mapURL(walk[0].address)]];
+      const links=[];
+      const label=s=>s.address.startsWith('Terminal Fluviomarítima')?'Terminal':s.address.split(',')[0];
+      for(let i=0;i<walk.length-1;i+=4){
+        const leg=walk.slice(i,i+5);
+        const title=(links.length+1)+' · A pé · '+label(leg[0])+' → '+label(leg[leg.length-1]);
+        links.push([title,routeURL(leg.map(s=>s.address))]);
+      }
+      return links;
+    }
     const has=address=>addresses.includes(address);
     if(selectedDate==='2026-12-30'){
       const links=[];
@@ -593,7 +613,8 @@
     lastGeocode=Date.now();
     // Nominatim: sem autocomplete, baixa frequência, cache local obrigatório.
     try {
-      const resp=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ar&q=${encodeURIComponent(address)}`,{headers:{'Accept':'application/json'}});
+      const country=inUruguay(address)?'uy':'ar';
+      const resp=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=${country}&q=${encodeURIComponent(address)}`,{headers:{'Accept':'application/json'}});
       if(!resp.ok)return null;const found=await resp.json();if(!found?.length)return null;
       const coords=[parseFloat(found[0].lat),parseFloat(found[0].lon)];
       if(coords.every(Number.isFinite)){cacheGeo(address,coords);return coords;}
@@ -615,8 +636,10 @@
     mapMarkers.clearLayers();if(mapLine){map.removeLayer(mapLine);mapLine=null;}
     const all=data.days[selectedDate].items.filter(x=>x.address), uniques=[];
     for(const s of all){if(!uniques.some(p=>p.address===s.address))uniques.push(s);}
-    const located=[];
+    const located=[],showColonia=coloniaWalk().length>0;
     for(let i=0;i<uniques.length;i++){
+      // Endereços de Buenos Aires continuam na lista, sem afastar o zoom do passeio.
+      if(showColonia&&!inUruguay(uniques[i].address))continue;
       if(request!==mapRequest)return;
       const s=uniques[i],coords=await coordsFor(s.address);
       if(request!==mapRequest)return;
@@ -631,7 +654,7 @@
     if(request!==mapRequest)return;
     if(located.length>1){mapLine=L.polyline(located,{color:'#137b80',weight:2,dashArray:'5 7',opacity:.65}).addTo(map);map.fitBounds(L.latLngBounds(located).pad(.25));}
     else if(located.length===1)map.setView(located[0],15);
-    else{map.setView([-34.607964,-58.365307],14);fallback.classList.remove('hidden');}
+    else{map.setView(showColonia?[-34.472,-57.847]:[-34.607964,-58.365307],14);fallback.classList.remove('hidden');}
   }
   async function init(){
     await hydrateData();
