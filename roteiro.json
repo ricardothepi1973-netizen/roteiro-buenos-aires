@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 13,
+  "revision": 14,
   "updated_on": "2027-01-01",
   "description": "Roteiro oficial publicado. Atualizações entram pelo GitHub; edições locais preservadas no navegador.",
   "days": {
@@ -394,23 +394,32 @@
     "2027-01-02": {
       "date": "2027-01-02",
       "title": "Bate-volta a Colônia do Sacramento (Uruguai)",
-      "description": "Buquebus confirmada. Ida às 8h30 e volta às 17h. Saída de Palermo às 5h45 e do centro de Colônia às 14h30.",
-      "notes": "Separem os bilhetes e os documentos originais dos três na véspera. Apresentem-se à Buquebus às 6h30 em Buenos Aires e às 15h em Colônia. Se o desembarque ou o almoço atrasar, encurtem as paradas opcionais e mantenham a saída para o porto às 14h30. Se a reserva de 2/1 às 13h no Lo de Jesús ainda estiver ativa, é preciso remarcar ou cancelar.",
+      "description": "Buquebus • Check-in presencial nos dois trechos. Em Buenos Aires, cheguem às 6h30 para o ferry das 8h30. Em Colônia, cheguem às 15h para o das 17h.",
+      "notes": "Na véspera, deixem os bilhetes e os documentos originais dos três juntos. A Buquebus orienta chegar duas horas antes. Se houver um menor na mesma reserva, todos fazem o check-in no balcão.\n\nSe o passeio atrasar, pulem o café da tarde e saiam para o terminal até as 14h30.\n\nSe a reserva de 2/1 às 13h no Lo de Jesús ainda estiver ativa, é preciso remarcar ou cancelar.",
       "items": [
         {
           "id": "ba-20270102-col-001",
           "time": "05:15",
-          "title": "Café rápido e documentos",
-          "description": "Deixem os documentos e os bilhetes dos três à mão. Se preferirem, tomem café no terminal depois dos controles. Peçam o carro às 5h35.",
+          "title": "Café e documentos dos três",
+          "description": "Confiram os documentos de viagem originais e os bilhetes de ida e volta. Se preferirem, tomem café no terminal depois dos controles.",
           "address": "",
           "type": "food",
           "done": false
         },
         {
+          "id": "ba-20270102-col-019",
+          "time": "05:35",
+          "title": "Pedir o Uber para a Buquebus",
+          "description": "Escolham o terminal de Dársena Norte, na Av. Antártida Argentina 821. Estejam prontos para sair às 5h45.",
+          "address": "Terminal Buquebus, Av. Antártida Argentina 821, Dársena Norte, Buenos Aires, Argentina",
+          "type": "transport",
+          "done": false
+        },
+        {
           "id": "ba-20270102-col-002",
           "time": "05:45",
-          "title": "Uber de Palermo ao terminal da Buquebus",
-          "description": "Saiam de Palermo às 5h45. No Uber, selecionem a Buquebus em Dársena Norte, na Av. Antártida Argentina 821.",
+          "title": "Sair de Palermo para o terminal",
+          "description": "Reservem 45 minutos para o deslocamento. Cheguem ao terminal da Buquebus até as 6h30.",
           "address": "Terminal Buquebus, Av. Antártida Argentina 821, Dársena Norte, Buenos Aires, Argentina",
           "type": "transport",
           "done": false
@@ -418,8 +427,8 @@
         {
           "id": "ba-20270102-col-003",
           "time": "06:30",
-          "title": "Check-in da Buquebus e imigração",
-          "description": "Apresentem os bilhetes e os documentos dos três. Depois dos controles, confiram o portão de embarque.",
+          "title": "Check-in presencial em Buenos Aires",
+          "description": "Vão juntos ao balcão da Buquebus com os bilhetes e os documentos dos três. Passem pelos controles e pela imigração. Confiram o portão do ferry das 8h30.",
           "address": "Terminal Buquebus, Av. Antártida Argentina 821, Dársena Norte, Buenos Aires, Argentina",
           "type": "transport",
           "done": false
@@ -509,16 +518,25 @@
           "id": "ba-20270102-col-011",
           "time": "14:00",
           "title": "Café ou sorvete na General Flores • opcional",
-          "description": "Se sobrar tempo, façam uma pausa a caminho do porto. Se o almoço se estender, sigam direto para o terminal.",
+          "description": "Se der tempo, façam uma pausa a caminho do porto. Se o almoço se estender, sigam direto para o terminal.",
           "address": "Avenida General Flores y Del Comercio, Colonia del Sacramento, Uruguay",
           "type": "food",
+          "done": false
+        },
+        {
+          "id": "ba-20270102-col-020",
+          "time": "14:20",
+          "title": "Preparar a volta ao porto",
+          "description": "Encerrem a pausa, confiram os documentos e os bilhetes de volta e abram a rota a pé para o terminal. Saiam até as 14h30.",
+          "address": "Terminal Fluviomarítima de Colonia, Av. Franklin D. Roosevelt y Rivera, Colonia del Sacramento, Uruguay",
+          "type": "transport",
           "done": false
         },
         {
           "id": "ba-20270102-col-018",
           "time": "14:30",
           "title": "Sair a pé para o terminal da Buquebus",
-          "description": "Deixem o centro histórico até as 14h30. Reservem 30 minutos para caminhar até o terminal e localizar o balcão de embarque.",
+          "description": "Sigam a pé para o terminal de Colônia. Reservem 30 minutos para a caminhada e para localizar o balcão da Buquebus.",
           "address": "Terminal Fluviomarítima de Colonia, Av. Franklin D. Roosevelt y Rivera, Colonia del Sacramento, Uruguay",
           "type": "transport",
           "done": false
@@ -526,8 +544,8 @@
         {
           "id": "ba-20270102-col-012",
           "time": "15:00",
-          "title": "Check-in da Buquebus em Colônia",
-          "description": "Apresentem-se no terminal duas horas antes da partida. Façam o check-in e passem pelos controles de embarque.",
+          "title": "Check-in presencial em Colônia",
+          "description": "Apresentem os documentos e os bilhetes de volta no balcão da Buquebus. Passem pelos controles e pela imigração antes de seguir para o embarque das 17h.",
           "address": "Terminal Fluviomarítima de Colonia, Av. Franklin D. Roosevelt y Rivera, Colonia del Sacramento, Uruguay",
           "type": "transport",
           "done": false
